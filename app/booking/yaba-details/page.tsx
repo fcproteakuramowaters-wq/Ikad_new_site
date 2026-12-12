@@ -3,12 +3,10 @@
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
+import { YABA_ROOMS } from "@/lib/rooms";
 
-// Room pricing data for Yaba
-const roomPricing: { [key: string]: number } = {
-  Standard: 25000,
-  Deluxe: 30000,
-};
+// Room pricing comes from lib/rooms.ts so the booking form always matches the rates shown on the site
+const roomPricing: { [key: string]: number } = Object.fromEntries(YABA_ROOMS.map((r) => [r.type, r.price]));
 
 const roomTypes = Object.keys(roomPricing);
 
@@ -62,7 +60,7 @@ function BookingDetailsContent() {
         (checkOutDate.getTime() - checkInDate.getTime()) / (1000 * 60 * 60 * 24)
       );
       const nights = Math.max(1, nightsDifference);
-      const roomPrice = roomPricing[formData.roomType] || 25000;
+      const roomPrice = roomPricing[formData.roomType] || YABA_ROOMS[0].price;
       const total = roomPrice * nights;
 
       // Schedule state update asynchronously to avoid synchronous setState in effect
@@ -87,7 +85,7 @@ function BookingDetailsContent() {
   };
 
   const handleRoomTypeChange = (roomType: string) => {
-    const newAmount = roomPricing[roomType] || 25000;
+    const newAmount = roomPricing[roomType] || YABA_ROOMS[0].price;
     const total = newAmount * formData.nights;
     setFormData((prev) => ({
       ...prev,

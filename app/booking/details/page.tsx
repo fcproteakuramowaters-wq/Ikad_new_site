@@ -3,15 +3,10 @@
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
+import { VI_ROOMS } from "@/lib/rooms";
 
-// Room pricing data
-const roomPricing: { [key: string]: number } = {
-  Studio: 35000,
-  Elite: 45000,
-  Premium: 50000,
-  Luxury: 65000,
-  Master: 70000,
-};
+// Room pricing comes from lib/rooms.ts so the booking form always matches the rates shown on the site
+const roomPricing: { [key: string]: number } = Object.fromEntries(VI_ROOMS.map((r) => [r.type, r.price]));
 
 const roomTypes = Object.keys(roomPricing);
 
@@ -50,7 +45,7 @@ function BookingDetailsContent() {
         (checkOutDate.getTime() - checkInDate.getTime()) / (1000 * 60 * 60 * 24)
       );
       const nights = Math.max(1, nightsDifference);
-      const roomPrice = roomPricing[formData.roomType] || 35000;
+      const roomPrice = roomPricing[formData.roomType] || VI_ROOMS[0].price;
       const total = roomPrice * nights;
 
       // Schedule state update asynchronously to avoid synchronous setState in effect
@@ -75,7 +70,7 @@ function BookingDetailsContent() {
   };
 
   const handleRoomTypeChange = (roomType: string) => {
-    const newAmount = roomPricing[roomType] || 30000;
+    const newAmount = roomPricing[roomType] || VI_ROOMS[0].price;
     const total = newAmount * formData.nights;
     setFormData((prev) => {
       // enforce children rules for Victoria Island details page
