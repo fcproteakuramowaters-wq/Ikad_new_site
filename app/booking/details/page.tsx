@@ -75,8 +75,8 @@ function BookingDetailsContent() {
     setFormData((prev) => {
       // enforce children rules for Victoria Island details page
       let children = prev.children;
-      // If two adults and room is Studio/Elite/Premium -> no children allowed
-      if (prev.adults >= 2 && ["Studio", "Elite", "Premium"].includes(roomType)) {
+      // Maximum 2 guests per room: with two adults, no children
+      if (prev.adults >= 2) {
         children = 0;
       }
       // If room is Luxury or Master, allow at most 1 child
@@ -100,9 +100,9 @@ function BookingDetailsContent() {
     setFormData((prev) => ({
       ...prev,
       adults,
-      // if two adults and roomType is Studio/Elite/Premium => children forced to 0
-      children: adults >= 2 && ["Studio", "Elite", "Premium"].includes(prev.roomType) ? 0 : prev.children,
-      childAge: adults >= 2 && ["Studio", "Elite", "Premium"].includes(prev.roomType) ? 0 : prev.childAge,
+      // Maximum 2 guests per room: two adults => no children
+      children: adults >= 2 ? 0 : prev.children,
+      childAge: adults >= 2 ? 0 : prev.childAge,
     }));
   };
 
@@ -135,6 +135,10 @@ function BookingDetailsContent() {
     e.preventDefault();
     if (currentStep === totalSteps) {
       // Validation: if children present, ensure allowed by room and age rules
+      if (formData.adults + formData.children > 2) {
+        alert("Each room takes a maximum of 2 guests.");
+        return;
+      }
       if (formData.children > 0) {
         // For Victoria Island only Luxury/Master allow children (we already enforced elsewhere)
         if (!["Luxury", "Master"].includes(formData.roomType)) {
@@ -322,7 +326,7 @@ function BookingDetailsContent() {
 
                 <div>
                   <label htmlFor="children" className="block text-sm font-semibold text-gray-700 mb-2">Children</label>
-                  <select id="children" value={formData.children} onChange={(e) => handleChildrenChange(parseInt(e.target.value))} className="w-full px-4 py-3 border border-gray-300 rounded-lg" disabled={formData.adults >= 2 && ["Studio","Elite","Premium"].includes(formData.roomType)}>
+                  <select id="children" value={formData.children} onChange={(e) => handleChildrenChange(parseInt(e.target.value))} className="w-full px-4 py-3 border border-gray-300 rounded-lg" disabled={formData.adults >= 2}>
                     {[0,1].map(c => (
                       <option key={c} value={c}>{c} Child{c!==1?"ren":""}</option>
                     ))}

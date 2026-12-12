@@ -4,6 +4,7 @@ import { Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ChatWidget from "@/components/ChatWidget";
 import DevToolsCleaner from "@/components/DevToolsCleaner";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { OrganizationSchema, WebsiteSchema } from "@/components/SchemaMarkup";
@@ -88,6 +89,7 @@ export default function RootLayout({
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
+        <ChatWidget />
         <SpeedInsights />
         <DevToolsCleaner />
       </body>
