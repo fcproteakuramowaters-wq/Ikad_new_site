@@ -7,6 +7,7 @@ const quickLinks = [
   { href: "/victoria-island", label: "Victoria Island hotel" },
   { href: "/yaba", label: "Yaba hotel" },
   { href: "/booking", label: "Book a room" },
+  { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact us" },
 ];
 

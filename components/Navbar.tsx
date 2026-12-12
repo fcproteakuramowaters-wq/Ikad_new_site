@@ -9,6 +9,7 @@ const links = [
   { href: "/", label: "Home" },
   { href: "/victoria-island", label: "Victoria Island" },
   { href: "/yaba", label: "Yaba" },
+  { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
 ];
 
