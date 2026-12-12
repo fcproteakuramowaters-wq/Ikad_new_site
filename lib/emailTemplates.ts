@@ -14,6 +14,7 @@ export interface BookingData {
   hotelLocation: "victoria-island" | "yaba";
   adults?: number;
   children?: number;
+  notes?: string;
 }
 
 // Everything a guest typed is escaped before it goes into an email.
@@ -48,6 +49,7 @@ const detailRows = (booking: BookingData) =>
     ...(booking.adults ? [row("Guests", `${booking.adults} adult(s)${booking.children ? `, ${booking.children} child` : ""}`)] : []),
     row("Rate", `${naira(booking.amount)} per night`),
     row("Total", naira(booking.total)),
+    ...(booking.notes ? [row("Notes", booking.notes)] : []),
   ].join("");
 
 const shell = (title: string, subtitle: string, body: string) => `<!DOCTYPE html>

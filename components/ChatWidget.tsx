@@ -3,8 +3,9 @@
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import { HOTELS } from "@/lib/hotels";
+import { currentBookBarState, serverBookBarState, subscribeBookBar } from "@/components/StickyBookBar";
 import { usePathname } from "next/navigation";
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
 const QUICK_QUESTIONS = ["Room rates", "Book a room", "Directions", "Jobs at Ikad"];
 
@@ -84,6 +85,7 @@ export default function ChatWidget() {
   const session = useSessionChat();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
+  const bookBar = useSyncExternalStore(subscribeBookBar, currentBookBarState, serverBookBarState);
   const endRef = useRef<HTMLDivElement>(null);
 
   const transport = useMemo(
@@ -104,8 +106,10 @@ export default function ChatWidget() {
 
   if (pathname?.startsWith("/admin")) return null;
 
-  // The hotel pages have a sticky "Check availability" bar on phones, so the chat is lifted above it there.
-  const raised = pathname === "/yaba" || pathname === "/victoria-island";
+  // On phones the hotel pages show a sticky "Check availability" bar once the guest scrolls past the booking box;
+  // while it is showing, the chat button sits above it.
+  const raised = bookBar.barShown;
+  const hideOnPhone = bookBar.bookBoxShown && !open;
 
   // WhatsApp lives inside the chat window, so guests can reach a person even if the assistant is unavailable.
   // On a hotel's pages it goes straight to that branch; elsewhere the guest picks the branch.
@@ -255,7 +259,7 @@ export default function ChatWidget() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={open ? "Close chat" : "Chat with us"}
-        className={`fixed ${raised ? "bottom-24 md:bottom-6" : "bottom-6"} right-5 z-[60] flex h-14 items-center gap-2 rounded-full bg-navy px-5 font-semibold text-white shadow-lg transition-colors hover:bg-gold hover:text-navy sm:right-6`}
+        className={`fixed ${raised ? "bottom-24 md:bottom-6" : "bottom-6"} ${hideOnPhone ? "max-md:hidden" : ""} right-5 z-[60] flex h-14 items-center gap-2 rounded-full bg-navy px-5 font-semibold text-white shadow-lg transition-colors hover:bg-gold hover:text-navy sm:right-6`}
       >
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />}

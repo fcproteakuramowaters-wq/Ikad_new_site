@@ -19,10 +19,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Your booking could not be read. Please try again." }, { status: 400 });
   }
 
+  // Hidden field that people never see; bots fill it in.
+  if (clean(body.website, 200)) return NextResponse.json({ success: true });
+
   const hotelLocation = body.hotelLocation === "yaba" ? "yaba" : body.hotelLocation === "victoria-island" ? "victoria-island" : null;
   const name = clean(body.name, 120);
   const email = clean(body.email, 160);
   const phone = clean(body.phone, 30);
+  const notes = clean(body.notes, 500);
   const checkIn = isoDate(body.checkIn);
   const checkOut = isoDate(body.checkOut);
   const adults = Math.max(1, Math.min(2, Number(body.adults) || 1));
@@ -58,6 +62,7 @@ export async function POST(request: NextRequest) {
     hotelLocation,
     adults,
     children,
+    notes,
   };
   const hotel = HOTELS[hotelLocation];
 

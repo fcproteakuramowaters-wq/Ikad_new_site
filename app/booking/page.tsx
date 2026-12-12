@@ -1,216 +1,111 @@
-"use client";
-
-import Link from "next/link";
 import Image from "next/image";
-import HotelHero from "@/components/HotelHero";
-import { HOTELS } from "@/lib/hotels";
+import Link from "next/link";
+import { CheckIcon, WhatsAppIcon } from "@/components/Icons";
+import { HOTELS, type HotelKey } from "@/lib/hotels";
+import { POLICIES } from "@/lib/policies";
 
-export default function Booking() {
-  const hotels = [
-    {
-      name: "Ikad Hotel & Suites – Victoria Island",
-      location: "Victoria Island, Lagos",
-      description:
-        `Five room types, from smart studios to a master suite with a jacuzzi, by the Eko Hotel Roundabout. From ${HOTELS["victoria-island"].fromPrice} per night.`,
-      image: "/ikad/irecep.jpeg",
-      link: "/victoria-island",
-      features: [
-        "Five room types",
-        "Restaurant & bar",
-        "24/7 power and free Wi-Fi",
-        "Pets welcome (extra charge)",
-      ],
-    },
-    {
-      name: "Ikad Hotel Yaba",
-      location: "Borno Way, Yaba, Lagos",
-      description:
-        `Comfortable, well-priced Standard and Deluxe rooms on Borno Way (formerly Coolio Hotel). From ${HOTELS.yaba.fromPrice} per night.`,
-      image: "/yaba/entrance.jpg",
-      link: "/yaba",
-      features: [
-        `Rooms from ${HOTELS.yaba.fromPrice}`,
-        "Near UNILAG, YABATECH & Third Mainland Bridge",
-        "24/7 power and free Wi-Fi",
-        "Bar & restaurant with weekend sports",
-      ],
-    },
-  ];
+const CARDS: { key: HotelKey; image: string; alt: string; bookingPath: string; text: string; points: string[] }[] = [
+  {
+    key: "victoria-island",
+    image: "/ikad/irecep.jpeg",
+    alt: "Reception at Ikad Hotel & Suites, Victoria Island",
+    bookingPath: "/booking/details",
+    text: "Five room types, from smart studios to a master suite with a jacuzzi, by the Eko Hotel Roundabout. Best for business trips, Lekki, Ikoyi and the beaches.",
+    points: ["Five room types", "Restaurant & bar", "24/7 power and free Wi-Fi", "Pets welcome (extra charge)"],
+  },
+  {
+    key: "yaba",
+    image: "/yaba/entrance.jpg",
+    alt: "Entrance of Ikad Hotel Yaba on Borno Way",
+    bookingPath: "/booking/yaba-details",
+    text: "Comfortable, well-priced Standard and Deluxe rooms on Borno Way (formerly Coolio Hotel). Best for value on the mainland, near UNILAG, YABATECH and Third Mainland Bridge.",
+    points: ["Standard and Deluxe rooms", "Bar & restaurant with weekend sports", "24/7 power and free Wi-Fi", "Easy access to the mainland"],
+  },
+];
 
+export default function BookingPage() {
   return (
-    <div>
-      <HotelHero
-        title="Select Your Hotel"
-        location="Choose Your Perfect Stay"
-        image="/ikad/Ikad11.jpeg"
-        description="Two hotels in Lagos: Victoria Island and Yaba. Choose one to see the rooms and book."
-      />
-
-      {/* Hotels Selection Section */}
-      <section className="max-w-6xl mx-auto py-14 md:py-20 px-6">
-        <div className="text-center mb-10">
-          <p className="text-sm font-semibold tracking-widest gold uppercase mb-4">
-            Choose Your Location
-          </p>
-          <h2
-            className="text-5xl font-light text-navy mb-6"
-            style={{ fontFamily: "var(--font-playfair)" }}
-          >
-            Our Hotels
-          </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Victoria Island for business, Lekki and the beaches; Yaba for value on the
-            mainland. Both have 24/7 power, free Wi-Fi and a 24-hour front desk.
+    <div className="bg-cream">
+      <section className="bg-navy px-5 py-14 text-white sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Book direct</p>
+          <h1 className="mt-3 text-4xl font-semibold sm:text-5xl" style={{ fontFamily: "var(--font-playfair)" }}>
+            Choose your hotel
+          </h1>
+          <p className="mt-3 max-w-2xl text-white/80">
+            Two hotels in Lagos. Send a booking request and we&apos;ll confirm on WhatsApp; you pay at the hotel. Booking direct always
+            gets our best rate.
           </p>
         </div>
+      </section>
 
-        <div className="grid md:grid-cols-2 gap-12">
-          {hotels.map((hotel, index) => (
-            <div
-              key={index}
-              className="group rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
-            >
-              {/* Hotel Image */}
-              <div className="relative h-80 overflow-hidden bg-gray-200">
-                <Image
-                  src={hotel.image}
-                  alt={hotel.name}
-                  fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-
-                {/* Location Badge */}
-                <div
-                  className="absolute top-6 right-6 text-white px-4 py-2 rounded"
-                  style={{ backgroundColor: "var(--gold)" }}
-                >
-                  <p className="text-sm font-semibold">{hotel.location}</p>
-                </div>
+      <section className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:px-8 md:grid-cols-2">
+        {CARDS.map((card) => {
+          const hotel = HOTELS[card.key];
+          return (
+            <article key={card.key} className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
+              <div className="relative aspect-[4/3]">
+                <Image src={card.image} alt={card.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+                <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-navy">
+                  {hotel.shortName}
+                </span>
               </div>
-
-              {/* Hotel Info */}
-              <div className="p-8 bg-white">
-                <h3
-                  className="text-2xl font-semibold mb-4 text-navy"
-                  style={{ fontFamily: "var(--font-playfair)" }}
-                >
+              <div className="flex flex-1 flex-col p-6 sm:p-8">
+                <h2 className="text-2xl font-semibold text-navy" style={{ fontFamily: "var(--font-playfair)" }}>
                   {hotel.name}
-                </h3>
-
-                <p className="text-gray-700 text-lg mb-6 leading-relaxed">
-                  {hotel.description}
-                </p>
-
-                {/* Features */}
-                <div className="space-y-3 mb-8">
-                  {hotel.features.map((feature, idx) => (
-                    <div key={idx} className="flex items-center">
-                      <svg
-                        className="w-5 h-5 mr-3 flex-shrink-0"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                        style={{ color: "var(--gold)" }}
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                      <span className="text-gray-700">{feature}</span>
-                    </div>
+                </h2>
+                <p className="mt-1 text-sm text-gray-500">{hotel.address.display}</p>
+                <p className="mt-4 text-gray-700">{card.text}</p>
+                <ul className="mt-5 space-y-2 text-sm text-gray-700">
+                  {card.points.map((point) => (
+                    <li key={point} className="flex items-center gap-2">
+                      <CheckIcon className="h-4 w-4 text-gold-dark" /> {point}
+                    </li>
                   ))}
+                </ul>
+                <p className="mt-6 text-sm text-gray-500">
+                  From <span className="text-2xl font-semibold text-navy">{hotel.fromPrice}</span> / night
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <Link
+                    href={card.bookingPath}
+                    className="rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-gold hover:text-navy"
+                  >
+                    Request a booking
+                  </Link>
+                  <Link href={hotel.path} className="rounded-full border border-navy/30 px-6 py-3 text-sm font-semibold text-navy hover:bg-cream">
+                    See rooms &amp; photos
+                  </Link>
                 </div>
-
-                {/* CTA Button */}
-                <Link
-                  href={hotel.link}
-                  className="block w-full text-white py-3 rounded font-semibold text-center transition-colors uppercase text-sm hover:opacity-90"
-                  style={{ backgroundColor: "var(--gold)" }}
-                >
-                  View Hotel & Book
-                </Link>
               </div>
-            </div>
-          ))}
-        </div>
+            </article>
+          );
+        })}
       </section>
 
-      {/* Additional Info Section */}
-      <section className="py-14 md:py-20 px-6" style={{ backgroundColor: "var(--light-gray)" }}>
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h2
-              className="text-4xl font-light text-navy mb-6"
-              style={{ fontFamily: "var(--font-playfair)" }}
-            >
-              Why Choose Ikad Hotels?
+      <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-navy p-8 text-white md:flex-row md:items-center">
+          <div>
+            <h2 className="text-2xl font-semibold" style={{ fontFamily: "var(--font-playfair)" }}>
+              Not sure which hotel?
             </h2>
+            <p className="mt-2 text-white/80">
+              Tell us about your trip and we&apos;ll help you choose. Check-in from {POLICIES.checkIn}, check-out by {POLICIES.checkOut}.
+            </p>
           </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div
-                className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
-                style={{ backgroundColor: "var(--gold)" }}
+          <div className="flex flex-wrap gap-3">
+            {[HOTELS["victoria-island"], HOTELS.yaba].map((hotel) => (
+              <a
+                key={hotel.key}
+                href={hotel.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold text-white hover:opacity-90"
               >
-                <span className="text-2xl">✨</span>
-              </div>
-              <h3 className="text-xl font-semibold text-navy mb-3">
-                24/7 power
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
-                Constant electricity, air-conditioning and Wi-Fi, day and night
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div
-                className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
-                style={{ backgroundColor: "var(--gold)" }}
-              >
-                <span className="text-2xl">💰</span>
-              </div>
-              <h3 className="text-xl font-semibold text-navy mb-3">
-                Clear prices
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
-                Nightly rates in naira, and our best rate when you book direct
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div
-                className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
-                style={{ backgroundColor: "var(--gold)" }}
-              >
-                <span className="text-2xl">🎯</span>
-              </div>
-              <h3 className="text-xl font-semibold text-navy mb-3">
-                Easy to reach
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
-                By the Eko Hotel Roundabout in VI and on Borno Way in Yaba
-              </p>
-            </div>
+                <WhatsAppIcon className="h-4 w-4" /> WhatsApp {hotel.shortName}
+              </a>
+            ))}
           </div>
-        </div>
-      </section>
-
-      {/* Call to Action */}
-      <section className="py-14 md:py-20 px-6 bg-navy text-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2
-            className="text-4xl font-light mb-6"
-            style={{ fontFamily: "var(--font-playfair)" }}
-          >
-            Not sure which hotel?
-          </h2>
-          <p className="text-xl text-gray-300 mb-8 leading-relaxed">
-            Tap the chat button or WhatsApp our reservations team and we&apos;ll help you choose.
-          </p>
         </div>
       </section>
     </div>

@@ -80,7 +80,7 @@ export default function QuickBook({ hotel, className = "" }: QuickBookProps) {
         <select value={guests} onChange={(e) => setGuests(e.target.value)} className={field}>
           <option value="1">1 adult</option>
           <option value="2">2 adults</option>
-          <option value="2+1">2 adults, 1 child</option>
+          <option value="1+1">1 adult, 1 child</option>
         </select>
       </label>
       <button

@@ -1,5 +1,5 @@
-// Room catalogue for both hotels. Prices must match the booking pages'
-// roomPricing tables (app/booking/details and app/booking/yaba-details).
+// Room catalogue for both hotels. Prices here are used by the room pages,
+// the booking form (components/BookingForm.tsx) and the chat assistant.
 
 export interface Room {
   type: string;

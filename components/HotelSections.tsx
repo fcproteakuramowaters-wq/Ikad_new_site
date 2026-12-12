@@ -117,16 +117,4 @@ export function FaqSection({ id, title, faqs }: { id: string; title: string; faq
   );
 }
 
-export function StickyBookBar({ fromPrice }: { fromPrice: string }) {
-  return (
-    <>
-      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-gray-200 bg-white/95 px-5 py-3 backdrop-blur md:hidden">
-        <p className="text-xs text-gray-500">
-          From <span className="text-lg font-semibold text-navy">{fromPrice}</span> / night
-        </p>
-        <a href="#book" className="rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white">Check availability</a>
-      </div>
-      <div className="h-16 md:hidden" aria-hidden="true" />
-    </>
-  );
-}
+export { default as StickyBookBar } from "@/components/StickyBookBar";
