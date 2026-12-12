@@ -1,10 +1,11 @@
+import { POLICIES } from "@/lib/policies";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import BookingForm from "@/components/BookingForm";
 
 export const metadata: Metadata = {
   title: { absolute: "Request a Booking | Ikad Hotel Yaba" },
-  description: "Send a booking request to Ikad Hotel Yaba on Borno Way. We confirm on WhatsApp and you pay at the hotel.",
+  description: `Send a booking request to Ikad Hotel Yaba on Borno Way. ${POLICIES.paymentShort}`,
 };
 
 export default function YabaBookingPage() {

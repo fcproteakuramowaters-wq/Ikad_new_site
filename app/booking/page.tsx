@@ -33,7 +33,7 @@ export default function BookingPage() {
             Choose your hotel
           </h1>
           <p className="mt-3 max-w-2xl text-white/80">
-            Two hotels in Lagos. Send a booking request and we&apos;ll confirm on WhatsApp; you pay at the hotel. Booking direct always
+            Two hotels in Lagos. Send a booking request. {POLICIES.paymentShort} Booking direct always
             gets our best rate.
           </p>
         </div>

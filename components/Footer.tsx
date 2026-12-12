@@ -1,4 +1,5 @@
 import Link from "next/link";
+import InstallApp from "@/components/InstallApp";
 import { HOTEL_LIST } from "@/lib/hotels";
 import { FacebookIcon, InstagramIcon, PinIcon, WhatsAppIcon } from "@/components/Icons";
 
@@ -31,6 +32,7 @@ export default function Footer() {
                 <InstagramIcon className="h-4 w-4" />
               </a>
             </div>
+            <InstallApp className="mt-6 rounded-full border border-gold/60 px-5 py-2.5 text-sm font-semibold text-gold transition-colors hover:bg-gold hover:text-navy" />
           </div>
 
           {HOTEL_LIST.map((hotel) => (

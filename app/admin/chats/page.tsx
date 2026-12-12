@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { adminConfigured, isAdmin } from "@/lib/admin-auth";
+import { anyLoginConfigured, currentRole } from "@/lib/admin-auth";
 import { listChats, loadChat, RETENTION_DAYS, storageConfigured, type ChatRecord } from "@/lib/assistant/store";
 import LoginForm from "../LoginForm";
 import { logout } from "../actions";
@@ -17,7 +17,16 @@ const lagosTime = (iso: string | Date) =>
 
 export default async function AdminChatsPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams;
-  if (!(await isAdmin())) return <LoginForm error={error} configured={adminConfigured()} />;
+  const role = await currentRole();
+  if (role !== "admin")
+    return (
+      <LoginForm
+        error={error}
+        configured={anyLoginConfigured()}
+        next="/admin/chats"
+        notice={role === "staff" ? "Website chats are for the manager only. Sign in with the manager password." : undefined}
+      />
+    );
 
   const summaries = storageConfigured() ? (await listChats()).slice(0, MAX_SHOWN) : [];
   const chats = await Promise.all(summaries.map(async (s) => ({ summary: s, chat: await loadChat(s.id) })));

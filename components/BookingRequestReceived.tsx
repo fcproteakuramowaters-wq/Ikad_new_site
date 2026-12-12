@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { HOTELS, type HotelKey } from "@/lib/hotels";
-import { POLICY_LINES } from "@/lib/policies";
+import { ONLINE_PAYMENTS, POLICY_LINES } from "@/lib/policies";
 
 // Shown after a guest sends the booking form. Website bookings are requests until reservations confirm them.
 export default function BookingRequestReceived({ hotelKey }: { hotelKey: HotelKey }) {
@@ -27,7 +27,7 @@ export default function BookingRequestReceived({ hotelKey }: { hotelKey: HotelKe
           <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm text-gray-700">
             <li>Reservations check availability for your dates.</li>
             <li>We contact you on WhatsApp or by phone to confirm.</li>
-            <li>You pay at the hotel when you arrive.</li>
+            <li>{ONLINE_PAYMENTS ? "We send you a secure Paystack link to pay for your stay, or you can pay at the hotel." : "You pay at the hotel when you arrive."}</li>
           </ol>
           <h2 className="mt-5 font-semibold text-navy">Good to know</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-700">

@@ -52,6 +52,11 @@ export default function PrivacyPage() {
             use these only to consider you for work with us.
           </li>
           <li>
+            <strong>Online payments:</strong> when the hotel sends you a payment link, we keep your name, phone, email,
+            stay details, the amount and the Paystack reference, so we can confirm your room and keep our accounts.
+            Your card or bank details go straight to Paystack; we never see or store them.
+          </li>
+          <li>
             <strong>Chat assistant:</strong> the messages you type in the chat window, so it can answer you and so our
             management can check the answers it gives. Please do not type card numbers, ID numbers or passwords in the
             chat.
@@ -62,7 +67,7 @@ export default function PrivacyPage() {
           </li>
         </ul>
         <p>
-          We do not take payments on this website, we do not use advertising trackers or cookies to follow you, and we
+          We do not use advertising trackers or cookies to follow you, and we
           do not sell your details to anyone. We measure how fast our pages load with Vercel Speed Insights, which
           collects anonymous performance figures and sets no cookies. The maps on our hotel pages are provided by Google, which may set its own cookies when a map loads.
         </p>
@@ -71,6 +76,7 @@ export default function PrivacyPage() {
       <InfoSection title="Our reasons for using your details">
         <ul>
           <li>Booking requests and contact messages: to take the steps you asked for before a stay.</li>
+          <li>Online payments: to carry out the booking you made with us, and to meet our accounting duties.</li>
           <li>Job applications: your consent, which you give when you apply.</li>
           <li>Spam protection and checking chat answers: our legitimate interest in running a safe, reliable website.</li>
         </ul>
@@ -82,6 +88,7 @@ export default function PrivacyPage() {
           <li>Vercel, which hosts the website and stores chat conversations privately.</li>
           <li>Zoho, which delivers the emails sent from our forms to the hotel and to you.</li>
           <li>Groq, which runs the AI model that writes the chat assistant&rsquo;s replies.</li>
+          <li>Paystack, which processes online payments.</li>
         </ul>
         <p>
           Some of these providers process data outside Nigeria, mainly in the United States. We use them because they
@@ -98,6 +105,7 @@ export default function PrivacyPage() {
             become part of a stay record we must keep for longer.
           </li>
           <li>CVs from applicants we do not hire are deleted within {CV_MONTHS} months.</li>
+          <li>Payment records are kept for as long as Nigerian tax and accounting rules require.</li>
         </ul>
       </InfoSection>
 

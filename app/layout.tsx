@@ -1,3 +1,4 @@
+import { RegisterServiceWorker } from "@/components/InstallApp";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Playfair_Display } from "next/font/google";
@@ -92,6 +93,7 @@ export default function RootLayout({
         <ChatWidget />
         <SpeedInsights />
         <DevToolsCleaner />
+        <RegisterServiceWorker />
       </body>
     </html>
   );

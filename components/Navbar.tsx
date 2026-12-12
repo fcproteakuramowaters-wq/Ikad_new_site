@@ -1,5 +1,6 @@
 "use client";
 
+import InstallApp from "@/components/InstallApp";
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -83,6 +84,7 @@ export default function Navbar() {
             <Link href="/booking" onClick={() => setOpen(false)} className="mt-4 rounded-full bg-navy py-3 text-center font-semibold text-white">
               Book Now
             </Link>
+            <InstallApp className="mt-3 rounded-full border border-navy/30 py-3 text-center font-semibold text-navy" />
           </div>
         </div>
       )}

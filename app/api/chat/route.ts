@@ -85,7 +85,7 @@ export async function POST(req: Request) {
   const tools = {
     submitBookingRequest: tool({
       description:
-        "Send a booking request to the hotel's reservations team. Only call this after the guest has seen a summary with the total, the non-refundable and pay-at-hotel policy, and has clearly confirmed.",
+        "Send a booking request to the hotel's reservations team. Only call this after the guest has seen a summary with the total, the payment and non-refundable policy, and has clearly confirmed.",
       inputSchema: z.object({
         branch: z.enum(["victoria-island", "yaba"]),
         roomType: z.string().describe("Exact room type name, e.g. Studio, Deluxe"),
@@ -142,7 +142,7 @@ export async function POST(req: Request) {
               )
               .join("")}</table>
             <p style="margin:20px 0"><a href="https://wa.me/${waDigits}" style="background:#25D366;color:#fff;padding:10px 18px;border-radius:20px;text-decoration:none;font-weight:bold">Chat with the guest on WhatsApp</a></p>
-            <p style="color:#777;font-size:12px">The guest was told payment is made at the hotel and all payments are non-refundable. Chat ID: ${escapeHtml(id)}</p>
+            <p style="color:#777;font-size:12px">The guest was told: ${escapeHtml(POLICIES.payment)} All payments are non-refundable. Chat ID: ${escapeHtml(id)}</p>
           </div>`;
 
         try {

@@ -110,7 +110,7 @@ export default function BookingForm({ hotelKey }: { hotelKey: HotelKey }) {
             Request a booking
           </h1>
           <p className="mt-2 max-w-2xl text-white/80">
-            Send your dates and we&apos;ll confirm on WhatsApp. No payment online: you pay at the hotel.
+            Send your dates. {POLICIES.paymentShort} Nothing is charged when you send this form.
           </p>
         </div>
       </section>

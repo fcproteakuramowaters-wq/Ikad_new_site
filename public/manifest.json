@@ -1,17 +1,15 @@
 {
-  "name": "Ikad Hotels - Premium Accommodation in Lagos",
+  "name": "Ikad Hotels Lagos",
   "short_name": "Ikad Hotels",
-  "description": "Experience luxury and comfort at Ikad Hotels. Premium accommodation in Victoria Island and Yaba, Lagos, Nigeria.",
-  "start_url": "/",
+  "description": "Book a room at Ikad Hotels in Victoria Island and Yaba, Lagos.",
+  "start_url": "/?source=app",
   "scope": "/",
   "display": "standalone",
-  "orientation": "any",
+  "orientation": "portrait",
   "theme_color": "#1a2332",
-  "background_color": "#ffffff",
+  "background_color": "#1a2332",
   "categories": [
-    "travel",
-    "hotel",
-    "accommodation"
+    "travel"
   ],
   "icons": [
     {
@@ -35,17 +33,39 @@
   ],
   "shortcuts": [
     {
-      "name": "Book a Room",
-      "short_name": "Book",
-      "description": "Book your stay at Ikad Hotels",
-      "url": "/booking"
+      "name": "Book Victoria Island",
+      "short_name": "Book VI",
+      "url": "/booking/details",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
-      "name": "Contact Us",
+      "name": "Book Yaba",
+      "short_name": "Book Yaba",
+      "url": "/booking/yaba-details",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Contact us",
       "short_name": "Contact",
-      "description": "Get in touch with Ikad Hotels",
-      "url": "/contact"
+      "url": "/contact",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ],
-  "prefer_related_applications": false
+  "prefer_related_applications": false,
+  "id": "/"
 }
