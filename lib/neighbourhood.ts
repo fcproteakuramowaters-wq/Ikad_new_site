@@ -5,7 +5,7 @@ export interface Place {
   name: string;
   area: string;
   time: string;
-  category: "Business" | "Beach & leisure" | "Culture" | "Shopping" | "Getting around";
+  category: "Business" | "Beach & leisure" | "Leisure" | "Culture" | "Shopping" | "Getting around";
   description: string;
 }
 
@@ -163,6 +163,44 @@ export const YABA_PLACES: Place[] = [
     description: "The historic commercial centre, reached via the Third Mainland Bridge.",
   },
   {
+    name: "Ozone Cinemas, E-Centre",
+    area: "Sabo, Yaba",
+    time: "About 5–10 minutes",
+    category: "Leisure",
+    description:
+      "The first multiplex cinema on the Lagos mainland, inside the E-Centre mall on Commercial Avenue. Catch the latest Nollywood and Hollywood releases, then eat or play games in the mall.",
+  },
+  {
+    name: "Teslim Balogun Stadium",
+    area: "Surulere",
+    time: "About 15–20 minutes",
+    category: "Leisure",
+    description: "A major sports and events venue on the mainland, used for football matches, concerts and large gatherings.",
+  },
+  {
+    name: "National Theatre",
+    area: "Iganmu",
+    time: "About 15–25 minutes",
+    category: "Culture",
+    description:
+      "The landmark built for FESTAC '77, one of the best-known buildings in Lagos. Check what is on before you go, or just walk the grounds.",
+  },
+  {
+    name: "Freedom Park",
+    area: "Lagos Island",
+    time: "About 20–30 minutes",
+    category: "Culture",
+    description:
+      "A park and memorial on the site of the old Broad Street prison, with concerts, exhibitions, festivals and a food court.",
+  },
+  {
+    name: "Nigerian National Museum",
+    area: "Onikan, Lagos Island",
+    time: "About 20–30 minutes",
+    category: "Culture",
+    description: "Archaeological and ethnographic treasures from across Nigeria, close to Tafawa Balewa Square and the old Marina.",
+  },
+  {
     name: "Victoria Island & our sister hotel",
     area: "Victoria Island",
     time: "About 30–45 minutes",
@@ -175,5 +213,24 @@ export const YABA_PLACES: Place[] = [
     time: "About 40–60 minutes",
     category: "Getting around",
     description: "Journey times depend heavily on traffic, so allow extra time at rush hour.",
+  },
+];
+
+export const YABA_TIPS = [
+  {
+    title: "Getting around",
+    text: "Uber, Bolt and taxis work well from Borno Way. The Third Mainland Bridge gets you to the Island quickly outside rush hour (roughly 6–10am and 4–8pm).",
+  },
+  {
+    title: "Eating out",
+    text: "Yaba is full of local spots for amala, jollof and suya, and our own restaurant shows the big matches every weekend.",
+  },
+  {
+    title: "Money",
+    text: "The naira (₦) is used everywhere. Transfers and cards are widely accepted, but carry some cash for markets and small vendors.",
+  },
+  {
+    title: "Staying connected",
+    text: "Every Ikad room has free Wi-Fi, and the hotel has 24/7 power, so you can work comfortably between meetings.",
   },
 ];

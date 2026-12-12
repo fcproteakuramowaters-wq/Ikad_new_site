@@ -64,7 +64,7 @@ export default function PrivacyPage() {
         <p>
           We do not take payments on this website, we do not use advertising trackers or cookies to follow you, and we
           do not sell your details to anyone. We measure how fast our pages load with Vercel Speed Insights, which
-          collects anonymous performance figures and sets no cookies.
+          collects anonymous performance figures and sets no cookies. The maps on our hotel pages are provided by Google, which may set its own cookies when a map loads.
         </p>
       </InfoSection>
 

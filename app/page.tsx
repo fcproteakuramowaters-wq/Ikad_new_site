@@ -137,26 +137,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Introduction */}
-      <section className="bg-cream px-5 py-14 sm:px-8 md:py-20">
-        <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-12 md:gap-16">
-          <div className="md:col-span-5">
-            <Eyebrow>Welcome to Ikad Hotels</Eyebrow>
-            <h2 className="text-3xl leading-tight text-navy sm:text-4xl md:text-5xl" style={serif}>
-              Two addresses. One standard of care.
-            </h2>
-          </div>
-          <div className="space-y-5 text-lg leading-relaxed text-gray-700 md:col-span-7">
-            <p>
-              Whether you are in Lagos for a board meeting on the Island, a conference on the mainland or a weekend with family, Ikad Hotels gives you a calm, well-run base to return to.
-            </p>
-            <p>
-              Choose <Link href="/victoria-island" className="font-medium text-navy underline decoration-gold decoration-2 underline-offset-4">Ikad Hotel &amp; Suites, Victoria Island</Link> for refined suites close to Lekki and Lagos Island, or <Link href="/yaba" className="font-medium text-navy underline decoration-gold decoration-2 underline-offset-4">Ikad Hotel Yaba</Link> for comfortable, great-value rooms with 24/7 power on the mainland.
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* Locations */}
       <section id="locations" className="scroll-mt-20 px-5 py-14 sm:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">
@@ -198,6 +178,21 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
+
+                  <table className="mt-6 w-full text-left text-sm">
+                    <caption className="sr-only">Room rates at {hotel.name}</caption>
+                    <thead className="sr-only">
+                      <tr><th scope="col">Room</th><th scope="col">Price per night</th></tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-100 border-y border-gray-100">
+                      {hotel.rooms.map((room) => (
+                        <tr key={room.type}>
+                          <th scope="row" className="py-2.5 font-medium text-gray-900">{room.type}</th>
+                          <td className="py-2.5 text-right font-medium text-navy">{room.price}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
 
                   <address className="mt-6 flex items-start gap-2 text-sm not-italic text-gray-500">
                     <Icon d="M12 22s-7-6.2-7-12a7 7 0 1114 0c0 5.8-7 12-7 12zm0-9a3 3 0 100-6 3 3 0 000 6z" />
@@ -283,51 +278,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Rooms & rates */}
-      <section className="px-5 py-14 sm:px-8 md:py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <Eyebrow>Rooms &amp; Rates</Eyebrow>
-              <h2 className="text-3xl leading-tight text-navy sm:text-4xl md:text-5xl" style={serif}>
-                A room for every kind of trip
-              </h2>
-            </div>
-            <p className="max-w-sm text-gray-600">
-              Nightly rates in naira. Every room includes air-conditioning, a smart TV with sports channels, free Wi-Fi and 24/7 power.
-            </p>
-          </div>
-
-          <div className="grid gap-8 lg:grid-cols-2">
-            {HOTEL_LIST.map((hotel) => (
-              <div key={hotel.key} className="rounded-2xl border border-gray-200 p-6 sm:p-8">
-                <div className="mb-4 flex items-baseline justify-between gap-4">
-                  <h3 className="text-xl text-navy" style={serif}>{hotel.shortName}</h3>
-                  <Link href={hotel.path} className="text-sm font-semibold text-gold-dark hover:underline">
-                    See rooms <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
-                <table className="w-full text-left">
-                  <caption className="sr-only">Room rates at {hotel.name}</caption>
-                  <thead className="sr-only">
-                    <tr><th scope="col">Room</th><th scope="col">Bed</th><th scope="col">Price per night</th></tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100">
-                    {hotel.rooms.map((room) => (
-                      <tr key={room.type}>
-                        <th scope="row" className="py-4 font-medium text-gray-900">{room.type}</th>
-                        <td className="py-4 text-sm text-gray-500">{room.bed}</td>
-                        <td className="py-4 text-right font-medium text-navy">{room.price}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Gallery */}
       <section className="bg-cream px-5 py-14 sm:px-8 md:py-20" aria-labelledby="gallery-heading">
         <div className="mx-auto max-w-7xl">
@@ -409,7 +359,7 @@ export default function Home() {
             Your Lagos stay starts here
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-white/75">
-            Reserve online in minutes, or speak to our reservations team for the best available rate.
+            Send a booking request online in a few minutes, or talk to reservations on WhatsApp.
           </p>
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/booking" className="rounded-full bg-gold px-8 py-4 text-sm font-semibold uppercase tracking-wider text-navy transition-colors hover:bg-white">

@@ -4,6 +4,7 @@ import QuickBook from "@/components/QuickBook";
 import { Eyebrow, FaqSection, NearbyList, RoomCards, StickyBookBar, serif } from "@/components/HotelSections";
 import { BreadcrumbSchema, FaqSchema, HotelSchema } from "@/components/SchemaMarkup";
 import {
+  ArrowRightIcon,
   BoltIcon,
   TvIcon,
   BedIcon,
@@ -239,11 +240,16 @@ export default function Yaba() {
       {/* Location */}
       <section id="location" className="scroll-mt-20 px-5 py-14 sm:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-10 max-w-2xl">
-            <Eyebrow>Location</Eyebrow>
-            <h2 className="text-3xl leading-tight text-navy sm:text-4xl md:text-5xl" style={serif}>
-              Connected to all of Lagos
-            </h2>
+          <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <Eyebrow>Location</Eyebrow>
+              <h2 className="text-3xl leading-tight text-navy sm:text-4xl md:text-5xl" style={serif}>
+                Connected to all of Lagos
+              </h2>
+            </div>
+            <Link href="/yaba/things-to-do" className="inline-flex items-center gap-2 font-semibold text-gold-dark hover:underline">
+              Our Yaba guide <ArrowRightIcon className="h-4 w-4" />
+            </Link>
           </div>
           <div className="grid gap-10 lg:grid-cols-5">
             <div className="overflow-hidden rounded-2xl bg-gray-100 lg:col-span-3">
