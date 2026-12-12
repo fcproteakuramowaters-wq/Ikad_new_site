@@ -3,7 +3,6 @@ import Image from "next/image";
 import QuickBook from "@/components/QuickBook";
 import { Eyebrow, FaqSection, NearbyList, RoomCards, StickyBookBar, serif } from "@/components/HotelSections";
 import BookingPlatforms from "@/components/BookingPlatforms";
-import WhatsAppChat from "@/components/WhatsAppChat";
 import { BreadcrumbSchema, FaqSchema, HotelSchema } from "@/components/SchemaMarkup";
 import {
   ArrowRightIcon,
@@ -307,7 +306,6 @@ export default function VictoriaIsland() {
 
       <StickyBookBar fromPrice={hotel.fromPrice} />
 
-      <WhatsAppChat phoneNumber={hotel.phone} location="Victoria Island" raised />
     </div>
   );
 }

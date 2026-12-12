@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import QuickBook from "@/components/QuickBook";
 import { Eyebrow, FaqSection, NearbyList, RoomCards, StickyBookBar, serif } from "@/components/HotelSections";
-import WhatsAppChat from "@/components/WhatsAppChat";
 import { BreadcrumbSchema, FaqSchema, HotelSchema } from "@/components/SchemaMarkup";
 import {
   BoltIcon,
@@ -304,7 +303,6 @@ export default function Yaba() {
 
       <StickyBookBar fromPrice={hotel.fromPrice} />
 
-      <WhatsAppChat phoneNumber={hotel.phone} location="Yaba" raised />
     </div>
   );
 }

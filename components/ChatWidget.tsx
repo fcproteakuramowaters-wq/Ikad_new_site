@@ -2,6 +2,7 @@
 
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
+import { HOTELS } from "@/lib/hotels";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
@@ -13,7 +14,7 @@ const GREETING: UIMessage = {
   parts: [
     {
       type: "text",
-      text: "Hello! Welcome to Ikad Hotels. I can help with room rates, booking, directions and jobs at our Victoria Island and Yaba hotels. How can I help? (You fit talk Pidgin too.)",
+      text: "Hello! Welcome to Ikad Hotels. I can help with room rates, booking, directions and jobs at our Victoria Island and Yaba hotels. How can I help? (You fit talk Pidgin too.) To talk to a person, tap WhatsApp above.",
     },
   ],
 };
@@ -103,9 +104,16 @@ export default function ChatWidget() {
 
   if (pathname?.startsWith("/admin")) return null;
 
-  // The hotel pages have a sticky "Check availability" bar on phones and a WhatsApp button on the right,
-  // so the chat sits on the left and is lifted above that bar there.
+  // The hotel pages have a sticky "Check availability" bar on phones, so the chat is lifted above it there.
   const raised = pathname === "/yaba" || pathname === "/victoria-island";
+
+  // WhatsApp lives inside the chat window, so guests can reach a person even if the assistant is unavailable.
+  // On a hotel's pages it goes straight to that branch; elsewhere the guest picks the branch.
+  const whatsappTargets = pathname?.startsWith("/yaba")
+    ? [HOTELS.yaba]
+    : pathname?.startsWith("/victoria-island")
+      ? [HOTELS["victoria-island"]]
+      : [HOTELS["victoria-island"], HOTELS.yaba];
 
   const send = (text: string) => {
     const trimmed = text.trim();
@@ -122,18 +130,35 @@ export default function ChatWidget() {
         <section
           role="dialog"
           aria-label="Chat with Ikad Hotels"
-          className={`fixed inset-x-3 ${raised ? "bottom-40 md:bottom-24" : "bottom-24"} z-[60] flex max-h-[70vh] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/10 sm:inset-x-auto sm:left-6 sm:w-[380px]`}
+          className={`fixed inset-x-3 ${raised ? "bottom-40 md:bottom-24" : "bottom-24"} z-[60] flex max-h-[70vh] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/10 sm:inset-x-auto sm:right-6 sm:w-[380px]`}
         >
           <header className="flex items-center justify-between bg-navy px-4 py-3 text-white">
             <div>
               <p className="font-semibold">Ikad Assistant</p>
               <p className="text-xs text-white/70">Victoria Island & Yaba, Lagos</p>
             </div>
+            <div className="flex items-center gap-2">
+              {whatsappTargets.map((hotel) => (
+                <a
+                  key={hotel.key}
+                  href={hotel.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Chat with ${hotel.shortName} reservations on WhatsApp`}
+                  className="flex items-center gap-1.5 rounded-full bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35M12.05 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.98 1-3.63-.24-.37a9.8 9.8 0 0 1-1.5-5.22C2.22 6.55 6.63 2.14 12.06 2.14a9.77 9.77 0 0 1 6.95 2.88 9.77 9.77 0 0 1 2.88 6.95c0 5.42-4.42 9.83-9.84 9.83M20.4 3.6A11.7 11.7 0 0 0 12.05 0C5.5 0 .17 5.33.17 11.88c0 2.1.55 4.14 1.59 5.94L.07 24l6.33-1.66a11.85 11.85 0 0 0 5.65 1.44h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.24-6.16-3.48-8.4" />
+                  </svg>
+                  {whatsappTargets.length > 1 ? hotel.shortName === "Victoria Island" ? "VI" : hotel.shortName : "WhatsApp"}
+                </a>
+              ))}
             <button type="button" onClick={() => setOpen(false)} aria-label="Close chat" className="rounded p-1 hover:bg-white/10">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" />
               </svg>
             </button>
+            </div>
           </header>
 
           <div className="flex-1 space-y-3 overflow-y-auto bg-cream px-4 py-4" aria-live="polite">
@@ -230,10 +255,10 @@ export default function ChatWidget() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={open ? "Close chat" : "Chat with us"}
-        className={`fixed ${raised ? "bottom-24 md:bottom-6" : "bottom-6"} left-5 z-[60] flex h-14 items-center gap-2 rounded-full bg-navy px-5 font-semibold text-white shadow-lg transition-colors hover:bg-gold hover:text-navy sm:left-6`}
+        className={`fixed ${raised ? "bottom-24 md:bottom-6" : "bottom-6"} right-5 z-[60] flex h-14 items-center gap-2 rounded-full bg-navy px-5 font-semibold text-white shadow-lg transition-colors hover:bg-gold hover:text-navy sm:right-6`}
       >
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
+          {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />}
         </svg>
         <span className="hidden sm:inline">{open ? "Close" : "Chat with us"}</span>
       </button>
