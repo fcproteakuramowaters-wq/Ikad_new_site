@@ -1,7 +1,8 @@
 import { del, get, list, put } from "@vercel/blob";
 import type { UIMessage } from "ai";
 
-// Chats are saved as private files in the project's Vercel Blob store (needs BLOB_READ_WRITE_TOKEN).
+// Chats are saved as private files in the project's Vercel Blob store. Connecting the store in Vercel adds
+// BLOB_STORE_ID (signed in automatically with Vercel OIDC); a BLOB_READ_WRITE_TOKEN also works.
 // Private blobs have no public URL; they can only be read with the store token, i.e. by this server
 // on the password-protected /admin/chats page, or by the account owner in the Vercel dashboard.
 
@@ -19,7 +20,7 @@ export interface ChatRecord {
 
 export const isValidChatId = (id: unknown): id is string => typeof id === "string" && /^[A-Za-z0-9_-]{8,64}$/.test(id);
 
-export const storageConfigured = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+export const storageConfigured = () => Boolean(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN);
 
 const pathFor = (id: string) => `${PREFIX}${id}.json`;
 
