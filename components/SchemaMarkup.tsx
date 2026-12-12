@@ -70,7 +70,7 @@ export function OrganizationSchema() {
         name: "Ikad Hotels",
         url: SITE_URL,
         logo: `${SITE_URL}/icon-512.png`,
-        email: "info@ikadhotels.com",
+        email: "reservations.vi@ikadhotels.com",
         sameAs: SOCIAL_LINKS,
         contactPoint: HOTEL_LIST.map((hotel) => ({
           "@type": "ContactPoint",

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import HotelHero from "@/components/HotelHero";
+import { HOTELS } from "@/lib/hotels";
 
 export default function Booking() {
   const hotels = [
@@ -10,28 +11,28 @@ export default function Booking() {
       name: "Ikad Hotel & Suites – Victoria Island",
       location: "Victoria Island, Lagos",
       description:
-        "Luxury accommodation in the heart of Victoria Island. Experience premium hospitality with world-class amenities and services.",
+        `Five room types, from smart studios to a master suite with a jacuzzi, by the Eko Hotel Roundabout. From ${HOTELS["victoria-island"].fromPrice} per night.`,
       image: "/ikad/irecep.jpeg",
       link: "/victoria-island",
       features: [
-        "5-star luxury amenities",
-        "Multiple room categories",
-        "Fine dining restaurant",
-        "24/7 concierge service",
+        "Five room types",
+        "Restaurant & bar",
+        "24/7 power and free Wi-Fi",
+        "Pets welcome (extra charge)",
       ],
     },
     {
-      name: "Ikad Hotel – Borno Way Yaba",
+      name: "Ikad Hotel Yaba",
       location: "Borno Way, Yaba, Lagos",
       description:
-        "Affordable comfort with easy city access. The perfect choice for business travelers and families seeking convenience.",
+        `Comfortable, well-priced Standard and Deluxe rooms on Borno Way (formerly Coolio Hotel). From ${HOTELS.yaba.fromPrice} per night.`,
       image: "/yaba/entrance.jpg",
       link: "/yaba",
       features: [
-        "Budget-friendly rates",
-        "Central location",
-        "Modern amenities",
-        "Business-friendly facilities",
+        `Rooms from ${HOTELS.yaba.fromPrice}`,
+        "Near UNILAG, YABATECH & Third Mainland Bridge",
+        "24/7 power and free Wi-Fi",
+        "Bar & restaurant with weekend sports",
       ],
     },
   ];
@@ -42,7 +43,7 @@ export default function Booking() {
         title="Select Your Hotel"
         location="Choose Your Perfect Stay"
         image="/ikad/Ikad11.jpeg"
-        description="Browse our premium hotel locations and find the perfect accommodation for your stay"
+        description="Two hotels in Lagos: Victoria Island and Yaba. Choose one to see the rooms and book."
       />
 
       {/* Hotels Selection Section */}
@@ -58,8 +59,8 @@ export default function Booking() {
             Our Hotels
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Select from our carefully curated hotel locations, each offering unique
-            experiences and exceptional service tailored to your needs
+            Victoria Island for business, Lekki and the beaches; Yaba for value on the
+            mainland. Both have 24/7 power, free Wi-Fi and a 24-hour front desk.
           </p>
         </div>
 
@@ -158,10 +159,10 @@ export default function Booking() {
                 <span className="text-2xl">✨</span>
               </div>
               <h3 className="text-xl font-semibold text-navy mb-3">
-                Premium Quality
+                24/7 power
               </h3>
               <p className="text-gray-600 leading-relaxed">
-                Experience world-class hospitality with exceptional attention to detail
+                Constant electricity, air-conditioning and Wi-Fi, day and night
               </p>
             </div>
 
@@ -173,10 +174,10 @@ export default function Booking() {
                 <span className="text-2xl">💰</span>
               </div>
               <h3 className="text-xl font-semibold text-navy mb-3">
-                Best Value
+                Clear prices
               </h3>
               <p className="text-gray-600 leading-relaxed">
-                Competitive prices with unmatched value for your investment
+                Nightly rates in naira, and our best rate when you book direct
               </p>
             </div>
 
@@ -188,10 +189,10 @@ export default function Booking() {
                 <span className="text-2xl">🎯</span>
               </div>
               <h3 className="text-xl font-semibold text-navy mb-3">
-                Perfect Locations
+                Easy to reach
               </h3>
               <p className="text-gray-600 leading-relaxed">
-                Strategically located in Lagos&apos;s most desirable areas
+                By the Eko Hotel Roundabout in VI and on Borno Way in Yaba
               </p>
             </div>
           </div>
@@ -205,10 +206,10 @@ export default function Booking() {
             className="text-4xl font-light mb-6"
             style={{ fontFamily: "var(--font-playfair)" }}
           >
-            Ready to Make Your Choice?
+            Not sure which hotel?
           </h2>
           <p className="text-xl text-gray-300 mb-8 leading-relaxed">
-            Click on either hotel above to view detailed information and complete your booking
+            Tap the chat button or WhatsApp our reservations team and we&apos;ll help you choose.
           </p>
         </div>
       </section>

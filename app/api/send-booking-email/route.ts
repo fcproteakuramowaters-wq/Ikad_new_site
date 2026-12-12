@@ -1,133 +1,100 @@
-import { createTransporter } from "@/lib/mailer";
-import { getGuestEmailTemplate, getHotelEmailTemplate, BookingData } from "@/lib/emailTemplates";
+import { createTransporter, smtpUserFor } from "@/lib/mailer";
+import { getGuestEmailTemplate, getHotelEmailTemplate, type BookingData } from "@/lib/emailTemplates";
+import { HOTELS } from "@/lib/hotels";
+import { VI_ROOMS, YABA_ROOMS } from "@/lib/rooms";
+import { POLICIES } from "@/lib/policies";
 import { NextRequest, NextResponse } from "next/server";
 
+// Booking requests from the website booking forms. The price is worked out here from lib/rooms.ts,
+// never taken from the browser, so the emails always show the real rate.
+
+const clean = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
+const isoDate = (value: unknown) => (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : "");
+
 export async function POST(request: NextRequest) {
+  let body: Record<string, unknown>;
   try {
-    const booking: BookingData = await request.json();
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Your booking could not be read. Please try again." }, { status: 400 });
+  }
 
-    // Validate booking data (require all fields used in the templates)
-    const requiredFields: Array<keyof BookingData> = [
-      "name",
-      "email",
-      "phone",
-      "checkIn",
-      "checkOut",
-      "roomType",
-      "nights",
-      "amount",
-      "total",
-      "hotelLocation",
-    ];
+  const hotelLocation = body.hotelLocation === "yaba" ? "yaba" : body.hotelLocation === "victoria-island" ? "victoria-island" : null;
+  const name = clean(body.name, 120);
+  const email = clean(body.email, 160);
+  const phone = clean(body.phone, 30);
+  const checkIn = isoDate(body.checkIn);
+  const checkOut = isoDate(body.checkOut);
+  const adults = Math.max(1, Math.min(2, Number(body.adults) || 1));
+  const children = Math.max(0, Math.min(1, Number(body.children) || 0));
+  const rooms = hotelLocation === "yaba" ? YABA_ROOMS : VI_ROOMS;
+  const room = rooms.find((r) => r.type === clean(body.roomType, 40));
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Lagos" });
+  const nights = checkIn && checkOut ? Math.round((Date.parse(checkOut) - Date.parse(checkIn)) / 86400000) : 0;
 
-    const missing = requiredFields.filter((f) => booking[f] === undefined || booking[f] === null || booking[f] === "");
-    if (missing.length > 0) {
-      return NextResponse.json(
-        { error: `Missing required booking fields: ${missing.join(", ")}` },
-        { status: 400 }
-      );
-    }
+  const errors: string[] = [];
+  if (!hotelLocation) errors.push("Choose a hotel.");
+  if (!room) errors.push("Choose a room type.");
+  if (name.length < 2) errors.push("Enter your full name.");
+  if (phone.replace(/\D/g, "").length < 10) errors.push("Enter a valid phone number.");
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push("Enter a valid email address.");
+  if (!checkIn || checkIn < today) errors.push("Choose a check-in date from today onwards.");
+  if (nights < 1 || nights > 60) errors.push("Check-out must be 1 to 60 nights after check-in.");
+  if (adults + children > POLICIES.maxGuests) errors.push(`Each room takes a maximum of ${POLICIES.maxGuests} guests.`);
+  if (errors.length || !hotelLocation || !room) {
+    return NextResponse.json({ error: errors.join(" ") }, { status: 400 });
+  }
 
-    // Validate environment variables required for SMTP
-    // Note: We now use location-specific SMTP credentials
-    const requiredEnvs = [
-      "SMTP_HOST",
-      "SMTP_PORT",
-      "SMTP_FROM",
-    ];
-    const missingEnvs = requiredEnvs.filter((e) => !process.env[e]);
-    
-    // Check location-specific credentials
-    if (booking.hotelLocation === "victoria-island") {
-      if (!process.env.VI_SMTP_USER && !process.env.VI_SMTP_PASSWORD) {
-        // Allow fallback to defaults if env vars not set
-      }
-    } else {
-      if (!process.env.YABA_SMTP_USER && !process.env.YABA_SMTP_PASSWORD) {
-        // Allow fallback to defaults if env vars not set
-      }
-    }
-    
-    if (missingEnvs.length > 0) {
-      console.error("Missing required environment variables:", missingEnvs);
-      return NextResponse.json(
-        { error: `Server misconfiguration: missing env vars: ${missingEnvs.join(", ")}` },
-        { status: 500 }
-      );
-    }
+  const booking: BookingData = {
+    name,
+    email,
+    phone,
+    checkIn,
+    checkOut,
+    roomType: room.type,
+    nights,
+    amount: room.price,
+    total: room.price * nights,
+    hotelLocation,
+    adults,
+    children,
+  };
+  const hotel = HOTELS[hotelLocation];
 
-    // Get the appropriate transporter based on hotel location
-    const transporter = createTransporter(booking.hotelLocation);
+  try {
+    const transporter = createTransporter(hotelLocation);
+    const from = smtpUserFor(hotelLocation);
 
-    const hotelEmail = booking.hotelLocation === "victoria-island"
-      ? process.env.VICTORIA_ISLAND_EMAIL || "reservations.vi@ikadhotels.com"
-      : process.env.YABA_EMAIL || "reservations.bw@ikadhotels.com";
-
-    const smtpUser = booking.hotelLocation === "victoria-island"
-      ? process.env.VI_SMTP_USER || "reservations.vi@ikadhotels.com"
-      : process.env.YABA_SMTP_USER || "reservations.bw@ikadhotels.com";
-
-    const guestHtmlTemplate = getGuestEmailTemplate(booking);
-    const hotelHtmlTemplate = getHotelEmailTemplate(booking);
-
-    // Verify transporter connection early to give clearer errors in logs
-    try {
-      // Mask the user in logs to avoid leaking full credentials
-      const tOpts: any = (transporter as any).options || {};
-      const logHost = tOpts.host || process.env.SMTP_HOST || "(unknown)";
-      const logUser = tOpts.auth?.user || smtpUser || "(unknown)";
-      const maskedUser = typeof logUser === "string" ? logUser.replace(/.(?=.{2})/g, "*") : logUser;
-      console.log("[send-booking-email] Verifying SMTP connection", { host: logHost, user: maskedUser });
-
-      await transporter.verify();
-      console.log("[send-booking-email] SMTP verified successfully");
-    } catch (verifyErr) {
-      console.error("[send-booking-email] SMTP verify failed:", verifyErr);
-      // Re-throw so the outer catch will return the 500 with details
-      throw verifyErr;
-    }
-
-    // Send email to guest
-    const guestEmailPromise = transporter.sendMail({
-      from: smtpUser,
-      to: booking.email,
-      subject: `Booking Confirmation - Ikad Hotels ${
-        booking.hotelLocation === "victoria-island" ? "Victoria Island" : "Yaba"
-      }`,
-      html: guestHtmlTemplate,
-      replyTo: hotelEmail,
-    });
-
-    // Send email to hotel
-    const hotelEmailPromise = transporter.sendMail({
-      from: smtpUser,
-      to: hotelEmail,
+    // The hotel copy matters most; send it first and fail loudly if it can't go.
+    await transporter.sendMail({
+      from,
+      to: process.env[hotelLocation === "victoria-island" ? "VICTORIA_ISLAND_EMAIL" : "YABA_EMAIL"] || hotel.email,
       cc: process.env.ADMIN_EMAIL,
-      subject: `New Booking Request - ${booking.name} (${
-        booking.hotelLocation === "victoria-island" ? "Victoria Island" : "Yaba"
-      })`,
-      html: hotelHtmlTemplate,
-      replyTo: booking.email,
+      replyTo: email || undefined,
+      subject: `Booking request - ${name} - ${room.type}, ${checkIn} (${nights} night${nights > 1 ? "s" : ""})`,
+      html: getHotelEmailTemplate(booking),
     });
 
-    // Wait for both emails to be sent
-    await Promise.all([guestEmailPromise, hotelEmailPromise]);
-
-    return NextResponse.json(
-      {
-        success: true,
-        message: "Booking confirmation emails sent successfully",
-      },
-      { status: 200 }
-    );
+    if (email) {
+      try {
+        await transporter.sendMail({
+          from,
+          to: email,
+          replyTo: hotel.email,
+          subject: `Booking request received - Ikad Hotels ${hotel.shortName}`,
+          html: getGuestEmailTemplate(booking),
+        });
+      } catch (error) {
+        console.error("[send-booking-email] Guest copy failed:", error);
+      }
+    }
   } catch (error) {
-    console.error("Error sending booking emails:", error);
+    console.error("[send-booking-email] Hotel email failed:", error);
     return NextResponse.json(
-      {
-        error: "Failed to send confirmation emails. Please try again or contact support.",
-        details: error instanceof Error ? error.message : "Unknown error",
-      },
+      { error: `We couldn't send your booking request. Please WhatsApp ${hotel.shortName} reservations on ${hotel.phoneDisplay}.` },
       { status: 500 }
     );
   }
+
+  return NextResponse.json({ success: true, total: booking.total, nights });
 }

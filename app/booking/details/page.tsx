@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
+import { POLICY_LINES } from "@/lib/policies";
 import { VI_ROOMS } from "@/lib/rooms";
 
 // Room pricing comes from lib/rooms.ts so the booking form always matches the rates shown on the site
@@ -167,13 +168,10 @@ function BookingDetailsContent() {
         if (!response.ok) {
           const errorData = await response.json();
           alert(
-            `Error sending confirmation email: ${errorData.error || "Unknown error"}`
+            `We couldn't send your booking request. ${errorData.error || "Please try again or contact us on WhatsApp."}`
           );
           return;
         }
-
-        // Log booking submitted
-        console.log("Booking submitted:", formData);
         // Redirect to confirmation page
         router.push("/booking/confirmation");
       } catch (error) {
@@ -284,7 +282,7 @@ function BookingDetailsContent() {
 
               <div>
                 <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
-                  Email Address <span className="text-red-600">*</span>
+                  Email Address <span className="font-normal text-gray-500">(optional)</span>
                 </label>
                 <input
                   type="email"
@@ -292,7 +290,6 @@ function BookingDetailsContent() {
                   name="email"
                   value={formData.email}
                   onChange={handleInputChange}
-                  required
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
                   placeholder="your.email@example.com"
                 />
@@ -539,12 +536,12 @@ function BookingDetailsContent() {
                   </div>
                   <div>
                     <h3 className="text-lg font-semibold text-green-900">
-                      Ready to confirm?
+                      Ready to send your request?
                     </h3>
                     <p className="text-green-800 text-sm mt-1">
-                      Please review all details above and click &quot;Confirm Booking&quot; to
-                      proceed. You will receive a confirmation email with your
-                      booking details.
+                      Check the details above and tap &quot;Send booking request&quot;. Our
+                      reservations team will check availability and contact you on WhatsApp
+                      or by phone to confirm your booking.
                     </p>
                   </div>
                 </div>
@@ -552,9 +549,8 @@ function BookingDetailsContent() {
 
               <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
                 <p className="text-sm text-amber-900">
-                  <span className="font-semibold">Note:</span> A payment link will
-                  be sent to your email address. Please complete the payment to
-                  secure your reservation.
+                  <span className="font-semibold">Please note:</span>{" "}
+                  {POLICY_LINES.join(" ")}
                 </p>
               </div>
 
@@ -566,8 +562,7 @@ function BookingDetailsContent() {
                   required
                 />
                 <label htmlFor="agree" className="text-sm text-gray-700">
-                  I agree to the terms and conditions and privacy policy of Ikad
-                  Hotels
+                  I have read and accept the hotel policies above
                 </label>
               </div>
             </div>
@@ -596,7 +591,7 @@ function BookingDetailsContent() {
                   : "bg-green-500 hover:bg-green-600"
               }`}
             >
-              {currentStep === totalSteps ? "Confirm Booking" : "Next"}
+              {currentStep === totalSteps ? "Send booking request" : "Next"}
             </button>
           </div>
         </form>

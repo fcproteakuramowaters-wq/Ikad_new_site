@@ -2,8 +2,8 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/booking" },
-  title: { absolute: "Book Your Stay | Ikad Hotels - Premium Accommodation in Lagos" },
-  description: "Browse and book our luxury hotel locations in Victoria Island and Yaba. Experience exceptional service at Ikad Hotels with competitive rates and world-class amenities.",
+  title: { absolute: "Book Direct | Ikad Hotels Victoria Island & Yaba, Lagos" },
+  description: "Book direct at Ikad Hotels, Lagos: suites in Victoria Island from ₦40,000 and rooms in Yaba from ₦25,000 per night, with 24/7 power and free Wi-Fi.",
   keywords: "hotel booking, Lagos hotels, Victoria Island hotel, Yaba hotel, luxury accommodation, book hotel online",
   openGraph: {
     title: "Book Your Stay | Ikad Hotels",

@@ -1,3 +1,6 @@
+import { HOTELS } from "@/lib/hotels";
+import { POLICY_LINES } from "@/lib/policies";
+
 export interface BookingData {
   name: string;
   email: string;
@@ -9,271 +12,91 @@ export interface BookingData {
   amount: number;
   total: number;
   hotelLocation: "victoria-island" | "yaba";
+  adults?: number;
+  children?: number;
 }
 
-// Guest Confirmation Email Template
+// Everything a guest typed is escaped before it goes into an email.
+export const escapeHtml = (value: unknown) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string
+  );
+
+const naira = (n: number) => `₦${Number(n).toLocaleString("en-NG")}`;
+const longDate = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Africa/Lagos",
+  });
+
+const row = (label: string, value: string) =>
+  `<tr><td style="padding:8px 12px;border:1px solid #eee;background:#faf7f2;width:170px"><strong>${escapeHtml(label)}</strong></td><td style="padding:8px 12px;border:1px solid #eee">${escapeHtml(value)}</td></tr>`;
+
+const detailRows = (booking: BookingData) =>
+  [
+    row("Guest name", booking.name),
+    row("Phone / WhatsApp", booking.phone),
+    row("Email", booking.email || "Not given"),
+    row("Check-in", longDate(booking.checkIn)),
+    row("Check-out", longDate(booking.checkOut)),
+    row("Nights", String(booking.nights)),
+    row("Room", booking.roomType),
+    ...(booking.adults ? [row("Guests", `${booking.adults} adult(s)${booking.children ? `, ${booking.children} child` : ""}`)] : []),
+    row("Rate", `${naira(booking.amount)} per night`),
+    row("Total", naira(booking.total)),
+  ].join("");
+
+const shell = (title: string, subtitle: string, body: string) => `<!DOCTYPE html>
+<html><body style="margin:0;background:#f4f1ea;font-family:Arial,sans-serif;color:#1a2332;line-height:1.6">
+  <div style="max-width:620px;margin:0 auto;padding:20px">
+    <div style="background:#1a2332;color:#fff;padding:22px;text-align:center;border-radius:8px 8px 0 0">
+      <h1 style="margin:0;font-size:22px">${escapeHtml(title)}</h1>
+      <p style="margin:6px 0 0;color:#d4af37">${escapeHtml(subtitle)}</p>
+    </div>
+    <div style="background:#fff;padding:22px;border:1px solid #e5e0d5;border-top:0;border-radius:0 0 8px 8px">${body}</div>
+    <p style="text-align:center;font-size:12px;color:#777;margin:16px 0">© ${new Date().getFullYear()} Ikad Hotels · Victoria Island &amp; Yaba, Lagos · ikadhotels.com</p>
+  </div>
+</body></html>`;
+
+// Email to the guest after they submit the booking form. It is a request, not a confirmation.
 export function getGuestEmailTemplate(booking: BookingData): string {
-  const hotelName = booking.hotelLocation === "victoria-island" 
-    ? "Ikad Hotels - Victoria Island" 
-    : "Ikad Hotels - Yaba";
-  
-  const hotelEmail = booking.hotelLocation === "victoria-island"
-    ? "reservations.vi@ikadhotels.com"
-    : "reservations.bw@ikadhotels.com";
+  const hotel = HOTELS[booking.hotelLocation];
+  const waLink = hotel.whatsapp;
 
-  return `
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <style>
-        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
-        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-        .header { background-color: #1a1a2e; color: white; padding: 20px; text-align: center; border-radius: 5px 5px 0 0; }
-        .content { background-color: #f9f9f9; padding: 20px; border: 1px solid #ddd; }
-        .booking-details { background-color: white; padding: 15px; margin: 15px 0; border-left: 4px solid #4CAF50; }
-        .detail-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
-        .detail-label { font-weight: bold; color: #555; }
-        .detail-value { text-align: right; }
-        .total-row { background-color: #f0f0f0; padding: 10px; font-size: 18px; font-weight: bold; color: #4CAF50; margin-top: 10px; }
-        .action-box { background-color: #e8f5e9; border: 1px solid #4CAF50; padding: 15px; margin: 15px 0; border-radius: 5px; }
-        .action-box h3 { color: #2e7d32; margin-top: 0; }
-        .footer { background-color: #f0f0f0; padding: 20px; text-align: center; border-top: 1px solid #ddd; font-size: 12px; }
-        .button { display: inline-block; background-color: #4CAF50; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-top: 10px; }
-        .contact-info { background-color: #fff3cd; border: 1px solid #ffc107; padding: 15px; margin: 15px 0; border-radius: 5px; }
-      </style>
-    </head>
-    <body>
-      <div class="container">
-        <div class="header">
-          <h1>Booking Confirmation</h1>
-          <p>${hotelName}</p>
-        </div>
-
-        <div class="content">
-          <p>Dear <strong>${booking.name}</strong>,</p>
-
-          <p>Thank you for choosing <strong>${hotelName}</strong> for your upcoming stay! We are delighted to confirm that we have received your booking request.</p>
-
-          <h2>Your Booking Details</h2>
-          <div class="booking-details">
-            <div class="detail-row">
-              <span class="detail-label">Guest Name:</span>
-              <span class="detail-value">${booking.name}</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-label">Email:</span>
-              <span class="detail-value">${booking.email}</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-label">Phone:</span>
-              <span class="detail-value">${booking.phone}</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-label">Check-in Date:</span>
-              <span class="detail-value">${new Date(booking.checkIn).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-label">Check-out Date:</span>
-              <span class="detail-value">${new Date(booking.checkOut).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-label">Room Type:</span>
-              <span class="detail-value">${booking.roomType}</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-label">Number of Nights:</span>
-              <span class="detail-value">${booking.nights}</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-label">Price per Night:</span>
-              <span class="detail-value">₦${booking.amount.toLocaleString('en-US')}</span>
-            </div>
-            <div class="total-row">
-              Total Amount: ₦${booking.total.toLocaleString('en-US')}
-            </div>
-          </div>
-
-          <div class="action-box">
-            <h3>⏳ What Happens Next?</h3>
-            <p>Your booking is currently pending confirmation from our hotel. We will:</p>
-            <ol>
-              <li>Verify room availability for your dates</li>
-              <li>Send you a confirmation email with payment details</li>
-              <li>Provide you with a secure payment link</li>
-              <li>Complete your reservation once payment is received</li>
-            </ol>
-            <p><strong>Expected Response Time:</strong> We typically respond within 24 hours. You will receive an email with payment instructions and confirmation.</p>
-          </div>
-
-          <div class="contact-info">
-            <h3>Need Immediate Assistance?</h3>
-            <p>If you have any questions about your booking, please don't hesitate to contact us:</p>
-            <p>
-              <strong>Email:</strong> ${hotelEmail}<br>
-              <strong>Phone:</strong> +234-916-373-8458<br>
-              <strong>WhatsApp:</strong> <a href="https://wa.me/2349163738458">Chat with us</a>
-            </p>
-          </div>
-
-          <h2>Hotel Policy</h2>
-          <div class="booking-details">
-            <h3 style="color: #1a1a2e; margin-top: 0;">Cancellation Policy</h3>
-            <ul>
-              <li><strong>Free Cancellation:</strong> Up to 48 hours before check-in date</li>
-              <li><strong>50% Refund:</strong> 24-48 hours before check-in date</li>
-              <li><strong>Non-Refundable:</strong> Less than 24 hours before check-in date</li>
-            </ul>
-
-            <h3 style="color: #1a1a2e;">Check-in & Check-out Times</h3>
-            <ul>
-              <li><strong>Check-in:</strong> 2:00 PM (Early check-in available upon request, subject to availability)</li>
-              <li><strong>Check-out:</strong> 11:00 AM (Late checkout available for a fee)</li>
-            </ul>
-
-            <h3 style="color: #1a1a2e;">House Rules</h3>
-            <ul>
-              <li>Guests must be at least 18 years old</li>
-              <li>Quiet hours: 10:00 PM - 8:00 AM</li>
-              <li>No smoking in rooms (smoking area available in designated spaces)</li>
-              <li>Pets are not allowed without prior arrangement</li>
-              <li>Guests are responsible for any damages to the room or property</li>
-              <li>Only registered guests are permitted in rooms</li>
-              <li>Valuables should be stored in room safes (available upon request)</li>
-            </ul>
-
-            <h3 style="color: #1a1a2e;">Payment Terms</h3>
-            <ul>
-              <li>A secure payment link will be sent to your email</li>
-              <li>Full payment is required to complete your booking</li>
-              <li>We accept all major credit/debit cards and bank transfers</li>
-              <li>Payment must be received to confirm your reservation</li>
-            </ul>
-          </div>
-
-          <p>We look forward to welcoming you to ${hotelName}!</p>
-
-          <p>Best regards,<br>
-          <strong>Ikad Hotels Team</strong></p>
-        </div>
-
-        <div class="footer">
-          <p>This is an automated email. Please do not reply directly to this message.</p>
-          <p>&copy; 2024 Ikad Hotels. All rights reserved.</p>
-          <p>Lagos, Nigeria | Phone: +234-916-373-8458 | Email: info@ikadhotels.com</p>
-        </div>
-      </div>
-    </body>
-    </html>
-  `;
+  return shell(
+    "Booking request received",
+    hotel.name,
+    `
+    <p>Dear ${escapeHtml(booking.name)},</p>
+    <p>Thank you for choosing <strong>${escapeHtml(hotel.name)}</strong>. We have received your booking request. <strong>It is not confirmed yet</strong>: our reservations team will check availability and contact you on WhatsApp or by phone to confirm.</p>
+    <h2 style="font-size:18px;margin:22px 0 8px">Your request</h2>
+    <table style="border-collapse:collapse;width:100%">${detailRows(booking)}</table>
+    <h2 style="font-size:18px;margin:22px 0 8px">Good to know</h2>
+    <ul style="padding-left:20px;margin:0">${POLICY_LINES.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul>
+    <p style="margin:22px 0 8px"><strong>Questions?</strong> Contact ${escapeHtml(hotel.shortName)} reservations:</p>
+    <p style="margin:0">Phone / WhatsApp: ${escapeHtml(hotel.phoneDisplay)}<br/>Email: ${escapeHtml(hotel.email)}<br/>Address: ${escapeHtml(hotel.address.display)}</p>
+    <p style="margin:20px 0"><a href="${waLink}" style="background:#25D366;color:#fff;padding:10px 18px;border-radius:20px;text-decoration:none;font-weight:bold">Chat with us on WhatsApp</a></p>
+    <p>We look forward to welcoming you.<br/><strong>Ikad Hotels Reservations</strong></p>`
+  );
 }
 
-// Hotel Notification Email Template
+// Email to the hotel's reservations inbox.
 export function getHotelEmailTemplate(booking: BookingData): string {
-  const hotelLocation = booking.hotelLocation === "victoria-island"
-    ? "Victoria Island"
-    : "Yaba";
+  const hotel = HOTELS[booking.hotelLocation];
+  const waDigits = String(booking.phone ?? "").replace(/\D/g, "").replace(/^0/, "234");
 
-  return `
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <style>
-        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
-        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-        .header { background-color: #1a1a2e; color: white; padding: 20px; text-align: center; border-radius: 5px 5px 0 0; }
-        .content { background-color: #f9f9f9; padding: 20px; border: 1px solid #ddd; }
-        .booking-details { background-color: white; padding: 15px; margin: 15px 0; border-left: 4px solid #2196F3; }
-        .detail-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
-        .detail-label { font-weight: bold; color: #555; }
-        .detail-value { text-align: right; }
-        .total-row { background-color: #f0f0f0; padding: 10px; font-size: 18px; font-weight: bold; color: #2196F3; margin-top: 10px; }
-        .action-box { background-color: #e3f2fd; border: 1px solid #2196F3; padding: 15px; margin: 15px 0; border-radius: 5px; }
-        .action-box h3 { color: #1565c0; margin-top: 0; }
-        .footer { background-color: #f0f0f0; padding: 20px; text-align: center; border-top: 1px solid #ddd; font-size: 12px; }
-        .alert { background-color: #fff3cd; border: 1px solid #ffc107; padding: 15px; margin: 15px 0; border-radius: 5px; }
-      </style>
-    </head>
-    <body>
-      <div class="container">
-        <div class="header">
-          <h1>New Booking Request</h1>
-          <p>Ikad Hotels - ${hotelLocation}</p>
-        </div>
-
-        <div class="content">
-          <p>A new booking request has been received and requires your attention.</p>
-
-          <h2>Guest Information</h2>
-          <div class="booking-details">
-            <div class="detail-row">
-              <span class="detail-label">Guest Name:</span>
-              <span class="detail-value">${booking.name}</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-label">Email:</span>
-              <span class="detail-value">${booking.email}</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-label">Phone:</span>
-              <span class="detail-value">${booking.phone}</span>
-            </div>
-          </div>
-
-          <h2>Stay Details</h2>
-          <div class="booking-details">
-            <div class="detail-row">
-              <span class="detail-label">Check-in Date:</span>
-              <span class="detail-value">${new Date(booking.checkIn).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-label">Check-out Date:</span>
-              <span class="detail-value">${new Date(booking.checkOut).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-label">Number of Nights:</span>
-              <span class="detail-value">${booking.nights}</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-label">Room Type:</span>
-              <span class="detail-value">${booking.roomType}</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-label">Price per Night:</span>
-              <span class="detail-value">₦${booking.amount.toLocaleString('en-US')}</span>
-            </div>
-            <div class="total-row">
-              Total Amount: ₦${booking.total.toLocaleString('en-US')}
-            </div>
-          </div>
-
-          <div class="action-box">
-            <h3>⚡ Action Required</h3>
-            <p>Please:</p>
-            <ol>
-              <li>Review the booking details for availability</li>
-              <li>Send a confirmation email to the guest with:</li>
-              <ul>
-                <li>Final confirmation of availability</li>
-                <li>Payment link and instructions</li>
-                <li>Any special requirements or notes</li>
-              </ul>
-              <li>Update the booking status in your system</li>
-            </ol>
-          </div>
-
-          <div class="alert">
-            <strong>⚠️ Note:</strong> The guest is waiting for confirmation. Please respond within 24 hours to maintain a good booking experience.
-          </div>
-
-          <p>Booking Reference Timestamp: ${new Date().toISOString()}</p>
-        </div>
-
-        <div class="footer">
-          <p>&copy; 2024 Ikad Hotels. All rights reserved.</p>
-          <p>This is an automated email. Do not reply to this message.</p>
-        </div>
-      </div>
-    </body>
-    </html>
-  `;
+  return shell(
+    "New booking request (website)",
+    hotel.name,
+    `
+    <p>A guest has requested a booking on the website. <strong>It is not confirmed.</strong> Please check availability and contact the guest.</p>
+    <table style="border-collapse:collapse;width:100%">${detailRows(booking)}</table>
+    <p style="margin:20px 0"><a href="https://wa.me/${waDigits}" style="background:#25D366;color:#fff;padding:10px 18px;border-radius:20px;text-decoration:none;font-weight:bold">Chat with the guest on WhatsApp</a></p>
+    <p style="font-size:13px;color:#555">The guest was told: ${escapeHtml(POLICY_LINES.join(" "))}</p>
+    <p style="font-size:12px;color:#888">Received ${escapeHtml(new Date().toLocaleString("en-GB", { timeZone: "Africa/Lagos" }))} (Lagos time)</p>`
+  );
 }

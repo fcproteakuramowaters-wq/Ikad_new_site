@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import QuickBook from "@/components/QuickBook";
 import { Eyebrow, FaqSection, NearbyList, RoomCards, StickyBookBar, serif } from "@/components/HotelSections";
-import BookingPlatforms from "@/components/BookingPlatforms";
 import { BreadcrumbSchema, FaqSchema, HotelSchema } from "@/components/SchemaMarkup";
 import {
   ArrowRightIcon,
@@ -30,7 +29,7 @@ const amenities = [
   { icon: WifiIcon, title: "Free high-speed Wi-Fi", text: "Fast internet in every room and public area." },
   { icon: BoltIcon, title: "24/7 power supply", text: "Reliable backup power, so work and rest never stop." },
   { icon: DiningIcon, title: "Restaurant & bar", text: "Nigerian and international dishes, cocktails and cold drinks." },
-  { icon: BellIcon, title: "24-hour room service", text: "Order in at any hour, straight to your door." },
+  { icon: BellIcon, title: "Room service", text: "Order from the restaurant menu and have it brought to your room." },
   { icon: TvIcon, title: "Weekend live sports", text: "Every weekend's big matches on the restaurant screens, and on the TV in every room." },
   { icon: ShieldIcon, title: "24-hour front desk", text: "A team on hand day and night to help with anything you need." },
   { icon: BriefcaseIcon, title: "Business-ready rooms", text: "Work desks in most rooms and a central Victoria Island address." },
@@ -282,7 +281,6 @@ export default function VictoriaIsland() {
         </div>
       </section>
 
-      <BookingPlatforms />
 
       <FaqSection id="vi-faq" title="Questions about your stay" faqs={faqs} />
 

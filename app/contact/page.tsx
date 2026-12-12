@@ -2,14 +2,17 @@
 
 import { FormEvent, useState } from "react";
 import { MailIcon, PhoneIcon } from "@/components/Icons";
+import { POLICIES } from "@/lib/policies";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
+    hotel: "",
     subject: "",
     message: "",
+    website: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
@@ -25,16 +28,23 @@ export default function Contact() {
     e.preventDefault();
     setIsSubmitting(true);
 
+    setSubmitMessage("");
+
     try {
-      // Simulate form submission (replace with actual API call)
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      setSubmitMessage("Thank you for your message! We'll get back to you soon.");
-      setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
-      
-      // Clear success message after 5 seconds
-      setTimeout(() => setSubmitMessage(""), 5000);
-    } catch (error) {
-      setSubmitMessage("An error occurred. Please try again.");
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setSubmitMessage(result.error || "Something went wrong. Please try again or WhatsApp us.");
+        return;
+      }
+      setSubmitMessage("Thank you, your message has been sent. Our reservations team will reply by phone, WhatsApp or email.");
+      setFormData({ name: "", email: "", phone: "", hotel: "", subject: "", message: "", website: "" });
+    } catch {
+      setSubmitMessage("We couldn't reach the server. Check your connection, or WhatsApp us on +234 916 373 8458 (VI) or +234 814 731 8331 (Yaba).");
     } finally {
       setIsSubmitting(false);
     }
@@ -145,25 +155,15 @@ export default function Contact() {
               </p>
             </article>
 
-            {/* Business Hours */}
+            {/* Opening hours */}
             <article className="p-6 bg-blue-50 rounded-lg">
               <h3 className="text-xl font-bold mb-4 text-gray-900">
-                🕐 Business Hours
+                🕐 Opening Hours
               </h3>
-              <ul className="space-y-2 text-gray-700">
-                <li>
-                  <strong>Monday - Friday:</strong> 8:00 AM - 8:00 PM
-                </li>
-                <li>
-                  <strong>Saturday:</strong> 9:00 AM - 6:00 PM
-                </li>
-                <li>
-                  <strong>Sunday:</strong> 10:00 AM - 5:00 PM
-                </li>
-                <li className="text-sm text-gray-600 mt-3">
-                  24/7 Front Desk available for emergencies
-                </li>
-              </ul>
+              <p className="text-gray-700">{POLICIES.frontDesk} You can call or WhatsApp either hotel at any time.</p>
+              <p className="text-gray-700 mt-3">
+                Check-in from {POLICIES.checkIn}, check-out by {POLICIES.checkOut}.
+              </p>
             </article>
           </div>
 
@@ -183,7 +183,7 @@ export default function Contact() {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="relative space-y-5">
               <div>
                 <label htmlFor="name" className="block text-gray-700 font-medium mb-2">
                   Full Name *
@@ -203,7 +203,7 @@ export default function Contact() {
               <div className="grid md:grid-cols-2 gap-5">
                 <div>
                   <label htmlFor="email" className="block text-gray-700 font-medium mb-2">
-                    Email Address *
+                    Email (optional)
                   </label>
                   <input
                     id="email"
@@ -212,14 +212,13 @@ export default function Contact() {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="john@example.com"
-                    required
                     className="w-full border border-gray-300 p-3 rounded focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="phone" className="block text-gray-700 font-medium mb-2">
-                    Phone Number
+                    Phone / WhatsApp *
                   </label>
                   <input
                     id="phone"
@@ -227,10 +226,37 @@ export default function Contact() {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    placeholder="+234 (0) 123 456 7890"
+                    placeholder="0803 123 4567"
+                    required
                     className="w-full border border-gray-300 p-3 rounded focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
                   />
                 </div>
+              </div>
+
+              <div aria-hidden="true" className="absolute -left-[9999px]">
+                <label>
+                  Website
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" value={formData.website} onChange={handleChange} />
+                </label>
+              </div>
+
+              <div>
+                <label htmlFor="hotel" className="block text-gray-700 font-medium mb-2">
+                  Which hotel? *
+                </label>
+                <select
+                  id="hotel"
+                  name="hotel"
+                  value={formData.hotel}
+                  onChange={handleChange}
+                  required
+                  className="w-full border border-gray-300 p-3 rounded focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                >
+                  <option value="">Choose a hotel</option>
+                  <option value="victoria-island">Victoria Island</option>
+                  <option value="yaba">Yaba</option>
+                  <option value="not-sure">Not sure yet</option>
+                </select>
               </div>
 
               <div>
@@ -279,7 +305,7 @@ export default function Contact() {
               </button>
 
               <p className="text-sm text-gray-600">
-                * Required fields. We&apos;ll respond to your message within 24 hours.
+                * Required fields. For a faster reply, WhatsApp the hotel directly.
               </p>
             </form>
           </div>
@@ -298,7 +324,7 @@ export default function Contact() {
                 What is your cancellation policy?
               </summary>
               <p className="text-gray-700 mt-3">
-                Cancellations made 48 hours before check-in are eligible for a full refund. Cancellations within 48 hours may incur a charge.
+                {POLICIES.refunds} If your plans change, contact reservations as early as possible and we will do our best to help.
               </p>
             </details>
 
@@ -307,7 +333,7 @@ export default function Contact() {
                 Do you offer group discounts?
               </summary>
               <p className="text-gray-700 mt-3">
-                Yes, we offer special rates for group bookings of 10 or more rooms. Please contact us directly for a customized quote.
+                For group bookings and long stays, contact our reservations team by phone or WhatsApp for a quote.
               </p>
             </details>
 
@@ -316,7 +342,7 @@ export default function Contact() {
                 What payment methods do you accept?
               </summary>
               <p className="text-gray-700 mt-3">
-                We accept credit cards, debit cards, bank transfers, and online payment platforms. All transactions are secure and encrypted.
+                {POLICIES.payment} Our reservations team will tell you the payment options available when they confirm your booking. {POLICIES.refunds}
               </p>
             </details>
 
@@ -325,7 +351,25 @@ export default function Contact() {
                 Can I modify my booking?
               </summary>
               <p className="text-gray-700 mt-3">
-                Yes, you can modify your booking up to 48 hours before check-in. Please contact our front desk for changes to dates or room types.
+                Contact our reservations team by phone or WhatsApp as early as possible. Changes to dates or room types depend on availability.
+              </p>
+            </details>
+
+            <details className="bg-white p-6 rounded-lg shadow-sm cursor-pointer">
+              <summary className="font-bold text-gray-900 hover:text-blue-600">
+                What are your check-in and check-out times?
+              </summary>
+              <p className="text-gray-700 mt-3">
+                Check-in is from {POLICIES.checkIn} and check-out is by {POLICIES.checkOut}. {POLICIES.earlyCheckIn} {POLICIES.lateCheckOut}
+              </p>
+            </details>
+
+            <details className="bg-white p-6 rounded-lg shadow-sm cursor-pointer">
+              <summary className="font-bold text-gray-900 hover:text-blue-600">
+                How many guests can stay in a room?
+              </summary>
+              <p className="text-gray-700 mt-3">
+                A maximum of {POLICIES.maxGuests} guests per room. For larger groups, please book more than one room.
               </p>
             </details>
           </div>

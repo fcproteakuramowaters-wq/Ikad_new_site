@@ -64,7 +64,7 @@ export const HOTELS: Record<HotelKey, HotelInfo> = {
     fromPrice: "₦40,000",
     image: "/vi/irest.jpeg",
     petsAllowed: true,
-    highlights: ["Restaurant & bar", "24/7 power supply", "24-hour room service", "Weekend live sports"],
+    highlights: ["Restaurant & bar", "24/7 power supply", "Room service", "Weekend live sports"],
     rooms: summarise(VI_ROOMS),
     areaServed: ["Victoria Island", "Lagos Island", "Lekki", "Ikoyi", "Etim Inyang"],
   },

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import BookingPlatforms from "@/components/BookingPlatforms";
 import HeroMedia from "@/components/HeroMedia";
 import QuickBook from "@/components/QuickBook";
 import { ArrowRightIcon, TvIcon } from "@/components/Icons";
@@ -32,7 +31,7 @@ const faqs = [
   },
   {
     question: "How do I book a room at Ikad Hotels?",
-    answer: `You can book directly on our website, call or WhatsApp the hotel (Victoria Island: ${vi.phoneDisplay}, Yaba: ${yaba.phoneDisplay}), or book through Booking.com, Expedia or Trip.com. Contacting us directly gets you our best available rate.`,
+    answer: `You can book directly on our website, call or WhatsApp the hotel (Victoria Island: ${vi.phoneDisplay}, Yaba: ${yaba.phoneDisplay}). Booking directly with us always gets you our best available rate.`,
   },
   {
     question: "Do the hotels have Wi-Fi and constant electricity?",
@@ -347,8 +346,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <BookingPlatforms />
 
       {/* Victoria Island guide teaser */}
       <section className="bg-navy px-5 py-14 text-white sm:px-8 md:py-20">

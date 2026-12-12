@@ -61,7 +61,6 @@ export default function Footer() {
               {quickLinks.map((link) => (
                 <li key={link.href}><Link href={link.href} className="hover:text-white">{link.label}</Link></li>
               ))}
-              <li><a href="mailto:info@ikadhotels.com" className="hover:text-white">info@ikadhotels.com</a></li>
             </ul>
           </nav>
         </div>

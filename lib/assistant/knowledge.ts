@@ -6,20 +6,12 @@ import { HOTELS } from "@/lib/hotels";
 import { VI_ROOMS, YABA_ROOMS, formatNaira, type Room } from "@/lib/rooms";
 import { OPEN_JOBS } from "@/lib/careers";
 import { SITE_URL } from "@/lib/hotels";
+import { POLICIES } from "@/lib/policies";
+
+export { POLICIES };
 
 export const ASSISTANT_NAME = "Ikad Assistant";
 
-export const POLICIES = {
-  checkIn: "12 noon",
-  checkOut: "11:30am",
-  maxGuests: 2,
-  earlyCheckIn: "Early check-in (before 12 noon) costs half of the room rate, on top of the full rate for the night.",
-  lateCheckOut: "Late check-out (after 11:30am) costs half of the room rate.",
-  payment: "Payment (deposit) is made at the hotel.",
-  refunds: "All payments are non-refundable.",
-  laundry: "Laundry service is available at both hotels (charged separately; ask the front desk for prices).",
-  shuttle: "We do not offer an airport shuttle or pickup. Guests can use Uber, Bolt or a taxi.",
-};
 
 const roomLines = (rooms: Room[]) =>
   rooms
