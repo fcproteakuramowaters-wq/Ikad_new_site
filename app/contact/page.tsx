@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/Icons";
 import { HOTEL_LIST } from "@/lib/hotels";
@@ -196,6 +197,9 @@ export default function Contact() {
             >
               {sending ? "Sending…" : "Send message"}
             </button>
+            <p className="text-center text-xs text-gray-500">
+              We use your details only to reply to you. See our <Link href="/privacy" className="underline">privacy policy</Link>.
+            </p>
           </form>
         </div>
       </section>

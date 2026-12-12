@@ -240,7 +240,7 @@ function ApplyForm() {
 
       <label className="flex items-start gap-3 text-sm text-gray-800">
         <input type="checkbox" name="acceptTerms" value="yes" required className="mt-1 h-4 w-4" />
-        <span>I have read the pay and terms for this position and I accept them. *</span>
+        <span>I have read the pay and terms for this position and I accept them, and I agree to Ikad Hotels using my details and CV to consider my application (<Link href="/privacy" target="_blank" className="underline">privacy policy</Link>). *</span>
       </label>
 
       {error && (

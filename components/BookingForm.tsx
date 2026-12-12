@@ -276,7 +276,7 @@ export default function BookingForm({ hotelKey }: { hotelKey: HotelKey }) {
 
             <label className="mt-4 flex items-start gap-3 text-sm text-gray-800">
               <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#1a2332]" />
-              <span>I have read and accept these policies.</span>
+              <span>I have read and accept these <Link href="/policies" target="_blank" className="underline">policies</Link>. We use your details only to handle this request (<Link href="/privacy" target="_blank" className="underline">privacy policy</Link>).</span>
             </label>
 
             {error && (

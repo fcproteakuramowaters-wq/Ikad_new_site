@@ -248,7 +248,7 @@ export default function ChatWidget() {
               </button>
             </div>
             <p className="mt-2 text-center text-[11px] text-gray-400">
-              Chats are saved to help us improve our service. AI answers may contain mistakes; reservations confirm all bookings.
+              Chats are kept for 90 days to check our answers (<a href="/privacy" className="underline">privacy</a>). AI answers may contain mistakes; reservations confirm all bookings.
             </p>
           </form>
         </section>

@@ -67,6 +67,10 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row">
           <p>&copy; {currentYear} Ikad Hotels. All rights reserved.</p>
+          <p className="flex gap-4">
+            <Link href="/policies" className="hover:text-white">Hotel policies</Link>
+            <Link href="/privacy" className="hover:text-white">Privacy policy</Link>
+          </p>
           <p>Victoria Island · Yaba · Lagos, Nigeria</p>
         </div>
       </div>
