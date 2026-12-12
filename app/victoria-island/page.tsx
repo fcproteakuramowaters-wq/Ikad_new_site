@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     question: "Which room has a jacuzzi?",
-    answer: `Our Master suite (${formatNaira(VI_ROOMS[VI_ROOMS.length - 1].price)} per night) has a luxury bathroom with a jacuzzi, a king bed, a separate living space and concierge service.`,
+    answer: `Our Master suite (${formatNaira(VI_ROOMS[VI_ROOMS.length - 1].price)} per night) has a luxury bathroom with a jacuzzi, a king bed, a separate living space and complimentary coffee and milk.`,
   },
   {
     question: "Can I watch football and other sports at the hotel?",
@@ -223,7 +223,7 @@ export default function VictoriaIsland() {
               Dine in, catch the game, stay a little longer
             </h2>
             <p className="mt-6 leading-relaxed text-white/75">
-              Grab a bite before your meetings, host a working lunch or end the evening with a drink at the bar. Our restaurant serves international cuisine alongside local favourites, and room service is available around the clock.
+              Grab a bite before your meetings, host a working lunch or end the evening with a drink at the bar. Our restaurant serves international cuisine alongside local favourites, and room service is available too.
             </p>
             <div className="mt-8 rounded-xl border border-gold/40 bg-white/5 p-5">
               <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-gold">
