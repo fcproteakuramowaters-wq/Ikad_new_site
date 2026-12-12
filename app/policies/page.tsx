@@ -7,7 +7,7 @@ import { HOTEL_LIST } from "@/lib/hotels";
 export const metadata: Metadata = {
   alternates: { canonical: "/policies" },
   title: { absolute: "Hotel Policies | Ikad Hotels Victoria Island & Yaba, Lagos" },
-  description: `Check-in from ${POLICIES.checkIn}, check-out by ${POLICIES.checkOut}, up to ${POLICIES.maxGuests} guests per room, payment terms and more. All Ikad Hotels policies in one place.`,
+  description: `Check-in from ${POLICIES.checkIn}, check-out by ${POLICIES.checkOut}, up to ${POLICIES.maxGuests} guests per room, payment at the hotel. All Ikad Hotels policies in one place.`,
   openGraph: { title: "Ikad Hotels policies", url: "/policies", type: "website" },
 };
 
@@ -37,9 +37,8 @@ export default function PoliciesPage() {
 
       <InfoSection id="payment" title="Payment and refunds">
         <ul>
-          <li>{POLICIES.payment}</li>
-          <li>Sending a booking request on this website does not charge you anything.</li>
-          <li>Your room is confirmed once the hotel contacts you and payment is made.</li>
+          <li>{POLICIES.payment} A booking request on this website does not take any payment.</li>
+          <li>Your room is confirmed once the hotel contacts you and the deposit is paid.</li>
           <li>{POLICIES.refunds}</li>
         </ul>
         <p>

@@ -1,30 +1,18 @@
 import { login } from "./actions";
 
-export default function LoginForm({
-  error,
-  configured,
-  next = "/admin",
-  notice,
-}: {
-  error?: string;
-  configured: boolean;
-  next?: string;
-  notice?: string;
-}) {
+export default function LoginForm({ error, configured }: { error?: string; configured: boolean }) {
   return (
     <div className="mx-auto max-w-sm px-5 py-20">
       <h1 className="text-2xl font-semibold text-navy" style={{ fontFamily: "var(--font-playfair)" }}>
-        Staff sign in
+        Admin sign in
       </h1>
-      {notice && <p className="mt-4 rounded-lg bg-amber-50 p-4 text-sm text-amber-900">{notice}</p>}
       {!configured ? (
         <p className="mt-4 rounded-lg bg-amber-50 p-4 text-sm text-amber-900">
-          Sign-in is not set up yet. Add an ADMIN_PASSWORD (and optionally STAFF_PASSWORD) environment variable of at least 10
-          characters in Vercel and redeploy.
+          Admin access is not set up yet. Add an ADMIN_PASSWORD environment variable (at least 10 characters) in Vercel and
+          redeploy.
         </p>
       ) : (
         <form action={login} className="mt-6 space-y-4">
-          <input type="hidden" name="next" value={next} />
           <label className="block text-sm font-medium text-gray-800">
             Password
             <input

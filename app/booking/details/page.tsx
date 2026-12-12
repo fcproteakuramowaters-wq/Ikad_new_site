@@ -1,11 +1,10 @@
-import { POLICIES } from "@/lib/policies";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import BookingForm from "@/components/BookingForm";
 
 export const metadata: Metadata = {
   title: { absolute: "Request a Booking | Ikad Hotel & Suites Victoria Island" },
-  description: `Send a booking request to Ikad Hotel & Suites, Victoria Island. ${POLICIES.paymentShort}`,
+  description: "Send a booking request to Ikad Hotel & Suites, Victoria Island. We confirm on WhatsApp and you pay at the hotel.",
 };
 
 export default function VictoriaIslandBookingPage() {

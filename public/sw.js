@@ -1,7 +1,7 @@
 // Ikad Hotels service worker. Kept deliberately small:
 // - pages always come from the network, so prices and policies are never stale;
 // - if the guest is offline, they see /offline with the hotel phone numbers;
-// - nothing under /api, /admin or /pay is ever cached.
+// - nothing under /api or /admin is ever cached.
 
 const CACHE = "ikad-v1";
 const OFFLINE_URL = "/offline";
@@ -26,7 +26,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || request.mode !== "navigate") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (/^\/(api|admin|pay)(\/|$)/.test(url.pathname)) return;
+  if (/^\/(api|admin)(\/|$)/.test(url.pathname)) return;
 
   event.respondWith(
     fetch(request).catch(() => caches.match(OFFLINE_URL).then((cached) => cached || Response.error())),

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { anyLoginConfigured, currentRole } from "@/lib/admin-auth";
+import { adminConfigured, isAdmin } from "@/lib/admin-auth";
 import { loadChat } from "@/lib/assistant/store";
 import LoginForm from "../../LoginForm";
 
@@ -8,7 +8,7 @@ const lagosTime = (iso: string) =>
   new Date(iso).toLocaleString("en-GB", { timeZone: "Africa/Lagos", dateStyle: "medium", timeStyle: "short" });
 
 export default async function AdminChatPage({ params }: { params: Promise<{ id: string }> }) {
-  if ((await currentRole()) !== "admin") return <LoginForm configured={anyLoginConfigured()} next="/admin/chats" />;
+  if (!(await isAdmin())) return <LoginForm configured={adminConfigured()} />;
 
   const { id } = await params;
   const chat = await loadChat(id);
