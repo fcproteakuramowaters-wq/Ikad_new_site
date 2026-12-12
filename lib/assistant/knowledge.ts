@@ -25,7 +25,7 @@ const roomLines = (rooms: Room[]) =>
   rooms
     .map(
       (r) =>
-        `- ${r.type}: ${formatNaira(r.price)} per night. ${r.bed}. Occupancy: ${r.occupancy}. Features: ${r.features.join(", ")}.`
+        `- ${r.type}: ${formatNaira(r.price)}/night. ${r.bed}. ${r.occupancy}. Has: ${r.highlights.join(", ")}; plus smart TV, air-conditioning, free Wi-Fi.`
     )
     .join("\n");
 

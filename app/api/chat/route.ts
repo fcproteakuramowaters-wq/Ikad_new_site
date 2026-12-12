@@ -13,13 +13,13 @@ import { isValidChatId, saveChat } from "@/lib/assistant/store";
 import { HOTELS, type HotelKey } from "@/lib/hotels";
 import { VI_ROOMS, YABA_ROOMS, formatNaira } from "@/lib/rooms";
 import { createTransporter, smtpUserFor } from "@/lib/mailer";
+import { assistantModel } from "@/lib/assistant/model";
 
 export const maxDuration = 30;
 
-const MODEL = "anthropic/claude-haiku-5.5";
 const MAX_USER_MESSAGES = 30; // per conversation
 const MAX_MESSAGE_CHARS = 1000;
-const HISTORY_SENT_TO_MODEL = 24; // most recent messages only, to keep cost low
+const HISTORY_SENT_TO_MODEL = 12; // most recent messages only, to stay inside the free token limits
 const RATE_LIMIT = { requests: 40, windowMs: 10 * 60 * 1000 }; // per visitor IP, best effort
 
 const hits = new Map<string, number[]>();
@@ -167,7 +167,8 @@ export async function POST(req: Request) {
   };
 
   const result = streamText({
-    model: MODEL,
+    model: assistantModel(),
+    maxRetries: 0, // a rate-limited model falls through to the next one instead of retrying
     system: buildSystemPrompt(today),
     messages: await convertToModelMessages(messages.slice(-HISTORY_SENT_TO_MODEL)),
     tools,
