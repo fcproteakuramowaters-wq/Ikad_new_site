@@ -13,7 +13,7 @@ export const createTransporter = (location: string) => {
       secure: process.env.SMTP_SECURE === "true",
       auth: {
         user: process.env.VI_SMTP_USER || "reservations.vi@ikadhotels.com",
-        pass: process.env.VI_SMTP_PASSWORD || "REMOVED-ROTATED-SECRET",
+        pass: process.env.VI_SMTP_PASSWORD,
       },
     });
   }
@@ -23,7 +23,7 @@ export const createTransporter = (location: string) => {
     secure: process.env.SMTP_SECURE === "true",
     auth: {
       user: process.env.YABA_SMTP_USER || "reservations.bw@ikadhotels.com",
-      pass: process.env.YABA_SMTP_PASSWORD || "REMOVED-ROTATED-SECRET",
+      pass: process.env.YABA_SMTP_PASSWORD,
     },
   });
 };
